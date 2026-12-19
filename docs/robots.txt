@@ -1,2 +1,4 @@
 User-agent: *
 Allow: /
+
+Sitemap: https://honeststack.co.uk/sitemap.xml
