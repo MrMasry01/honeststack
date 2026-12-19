@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Check your product fits before you pay | Honest Stack</title>
+<meta name="description" content="Five quick questions to confirm your food supplement label or listing is one we can review, before you pay.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2bd8'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--soft:light-dark(#55524f,#a9a8b8);--acc:light-dark(#1d2bd8,#8b95ff);--zone:light-dark(#f2f3f7,#161827);--line:light-dark(#dcdde4,#2a2d42);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(24px,5vw,56px)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;overflow-wrap:break-word}
+.lede{margin-top:18px;font-size:17px;color:var(--soft);max-width:34em}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#0d0e18);font-weight:600;text-decoration:none;font-size:17px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:14px;color:var(--soft);max-width:22em}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.checks{background:var(--zone)}
+.checks h2,.how h2{font-size:clamp(28px,3.6vw,38px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px}
+.grid3 h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.grid3 p{color:var(--soft);font-size:16px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+.how ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.how li{border-top:2px solid var(--acc);padding-top:14px}
+.how li b{display:block;font-weight:600;margin-bottom:4px}
+.how li span{color:var(--soft)}
+.price{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;border-top:1px solid var(--line);padding-top:24px}
+.price strong{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,56px);line-height:1}
+.price .cta{margin-top:0}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--zone);font-size:14px;color:var(--soft)}
+footer .wrap{display:grid;gap:10px}
+footer p:first-child{color:var(--ink);font-size:15px}
+footer a{color:inherit}
+
+main h1{font-size:clamp(30px,4.6vw,44px);margin-top:clamp(20px,4vw,44px);max-width:20em}
+main .lede{margin-top:14px}
+form{margin-top:28px;display:grid;gap:22px;max-width:44em}
+fieldset{border:1px solid var(--line);border-radius:10px;padding:16px 18px 18px;margin:0}
+legend{font-weight:600;padding:0 6px;font-size:17px}
+.hint{color:var(--soft);font-size:14px;margin:2px 0 10px}
+label{display:flex;gap:10px;align-items:flex-start;padding:7px 0;cursor:pointer}
+input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:var(--acc)}
+#result{max-width:44em;margin-top:26px;border-radius:10px;padding:20px 22px;background:var(--zone);display:none}
+#result.show{display:block}
+#result h2{font-size:26px;margin-bottom:10px}
+#result p+p,#result ul{margin-top:10px}
+#result ul{padding-left:20px}
+#result .cta{margin-top:18px}
+.missing{color:var(--acc);font-weight:600}
+</style>
+</head>
+<body>
+<div class="band">
+<div class="wrap">
+<header><a class="mark" href="/">Honest Stack</a></header>
+<main>
+<h1>Check your product fits before you pay</h1>
+<p class="lede">Five quick questions. If your product is one we review, you get the payment link. If not, you pay nothing. Your answers stay in your browser: nothing is sent or stored.</p>
+<noscript><p class="lede">This checker needs JavaScript. Email <a href="mailto:hello@honeststack.co.uk">hello@honeststack.co.uk</a> with your product type and where it is sold, and we will tell you if it fits before you pay.</p></noscript>
+<form id="fit" novalidate>
+<fieldset>
+<legend>1. What kind of product is it?</legend>
+<p class="hint">Pick the closest match for its main ingredient.</p>
+<label><input type="radio" name="cat" value="vm"> Vitamins or minerals</label>
+<label><input type="radio" name="cat" value="bot"> Herbal or botanical (for example ashwagandha, turmeric, ginseng)</label>
+<label><input type="radio" name="cat" value="mush"> Mushroom extracts (for example lion's mane, reishi)</label>
+<label><input type="radio" name="cat" value="pro"> Live cultures or "gut" products</label>
+<label><input type="radio" name="cat" value="sport"> Sports nutrition sold as a food supplement (for example creatine or pre-workout capsules)</label>
+<label><input type="radio" name="cat" value="other"> Other supplement (for example omega-3, collagen, amino acids)</label>
+<label><input type="radio" name="cat" value="cbd"> CBD, hemp extract or cannabinoids</label>
+<label><input type="radio" name="cat" value="med"> Melatonin, or anything sold as a medicine or licensed remedy</label>
+<label><input type="radio" name="cat" value="pet"> A product for animals</label>
+<label><input type="radio" name="cat" value="cos"> A cream, serum or other product applied to the skin</label>
+<label><input type="radio" name="cat" value="baby"> Infant formula, baby food, or a food for special medical purposes</label>
+</fieldset>
+<fieldset>
+<legend>2. Where is it sold?</legend>
+<label><input type="radio" name="mkt" value="gb"> Great Britain (England, Scotland, Wales)</label>
+<label><input type="radio" name="mkt" value="gbplus"> Great Britain and also Northern Ireland or the EU</label>
+<label><input type="radio" name="mkt" value="noGB"> Only outside Great Britain</label>
+</fieldset>
+<fieldset>
+<legend>3. What do you want checked?</legend>
+<p class="hint">One check covers one product: all panels of one label, or one product listing.</p>
+<label><input type="radio" name="item" value="label"> The label or pack artwork</label>
+<label><input type="radio" name="item" value="listing"> A product listing (Amazon, TikTok Shop, your website or similar)</label>
+<label><input type="radio" name="item" value="both"> Both the label and a listing for the same product</label>
+</fieldset>
+<fieldset>
+<legend>4. How many products?</legend>
+<p class="hint">Flavours, sizes or strengths with different labels count as separate products.</p>
+<label><input type="radio" name="qty" value="1"> One</label>
+<label><input type="radio" name="qty" value="2-5"> 2 to 5</label>
+<label><input type="radio" name="qty" value="6+"> 6 or more</label>
+</fieldset>
+<fieldset>
+<legend>5. Are you buying for a business?</legend>
+<label><input type="radio" name="biz" value="y"> Yes, for a company or my own business</label>
+<label><input type="radio" name="biz" value="n"> No, this is a personal purchase</label>
+</fieldset>
+<div class="cta"><button class="btn" type="submit" style="border:0;cursor:pointer">See if it fits</button></div>
+</form>
+<div id="result" role="status" aria-live="polite" tabindex="-1"></div>
+</main>
+</div>
+</div>
+<footer class="band">
+<div class="wrap">
+<p>This is a compliance review, not legal advice.</p>
+<p>Contact: <a href="mailto:hello@honeststack.co.uk">hello@honeststack.co.uk</a></p>
+<p><a href="legal.html">Terms, privacy and legal details</a></p>
+</div>
+</footer>
+<script>
+(function(){
+var PAY="https://buy.stripe.com/3cIbJ3dc4eim0R53RA8Zq00";
+var MAIL="hello@honeststack.co.uk";
+var form=document.getElementById("fit"),out=document.getElementById("result");
+var names={cat:"1",mkt:"2",item:"3",qty:"4",biz:"5"};
+function val(n){var e=form.querySelector('input[name="'+n+'"]:checked');return e?e.value:null}
+function el(tag,text,attrs){var e=document.createElement(tag);if(text)e.textContent=text;if(attrs)for(var k in attrs)e.setAttribute(k,attrs[k]);return e}
+function show(title,paras,list,cta){
+ out.textContent="";out.appendChild(el("h2",title));
+ paras.forEach(function(p){out.appendChild(el("p",p))});
+ if(list&&list.length){var ul=el("ul");list.forEach(function(i){ul.appendChild(el("li",i))});out.appendChild(ul)}
+ if(cta){var d=el("div",null,{"class":"cta"});cta.forEach(function(c){d.appendChild(c)});out.appendChild(d)}
+ out.className="show";out.focus();
+}
+function payBtn(){return el("a","Pay £99 and send your label",{"class":"btn",href:PAY})}
+function mailLink(subject,text){return el("a",text||("Email "+MAIL),{href:"mailto:"+MAIL+"?subject="+encodeURIComponent(subject)})}
+form.addEventListener("submit",function(ev){
+ ev.preventDefault();
+ var miss=[];for(var n in names){if(!val(n))miss.push(names[n])}
+ if(miss.length){show("A few answers are missing",["Please answer question "+miss.join(", ")+"."]);return}
+ var cat=val("cat"),mkt=val("mkt"),item=val("item"),qty=val("qty"),biz=val("biz");
+ var no={cbd:"CBD and other cannabinoid products depend on novel food authorisation, which this review does not cover.",
+  med:"Melatonin and products sold as medicines are regulated as medicines, not food, so a food label review is the wrong check.",
+  pet:"Products for animals follow animal feed rules, which this review does not cover.",
+  cos:"Products applied to the skin follow cosmetics rules, which this review does not cover.",
+  baby:"Infant formula, baby food and foods for special medical purposes have their own rules, which this review does not cover."};
+ if(no[cat]){show("Sorry, we can't review this product",[no[cat],"Please don't pay for a review. You may need a specialist in that area."]);return}
+ if(mkt==="noGB"){show("Sorry, this service covers Great Britain only",["We check against the rules that apply in England, Scotland and Wales. We don't review labels for Northern Ireland or the EU, so please don't pay for a review."]);return}
+ if(biz==="n"){show("This service is for businesses only",["Our terms cover business customers only, so we can't take a personal order. If you are setting up a supplement business, email us and we can talk about whether it fits."],null,[mailLink("Question before ordering")]);return}
+ var notes=[];
+ if(mkt==="gbplus")notes.push("We check against the Great Britain rules only. Northern Ireland and the EU follow different rules, and the report won't cover them.");
+ if(cat==="bot"||cat==="mush")notes.push("Many plant and mushroom claims are \"on hold\" in Great Britain and are not on the claims register. We'll report each one and what that means for you, but we can't approve wording that the register does not cover.");
+ if(cat==="pro")notes.push("The word \"probiotic\" is treated as a health claim in Great Britain, and there are no authorised claims for live cultures. We'll flag this wording and suggest alternatives.");
+ if(cat==="sport")notes.push("Protein powders, sports drinks, bars and meal replacements are usually not food supplements. If yours is one, tell us before you pay and we'll confirm whether it fits.");
+ if(item==="both")notes.push("A label and a listing for the same product are two checks, so the total is £198. Pay once for each, or email us to be invoiced.");
+ if(qty!=="1"){
+  show("Yes, this fits. Let's agree the list first",["For more than one product, email us the product names and where each one is sold. We'll confirm the total in writing before you pay anything. Each product is £99."],notes,[mailLink("Several products to review","Email us your product list")]);
+  return}
+ show("Yes, this fits",["The check costs £99 for one product. After paying, email your label artwork or listing link to "+MAIL+". The 5 working days start once we have both your payment and your complete material."],notes,[payBtn()]);
+});
+})();
+</script>
+</body>
+</html>
