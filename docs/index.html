@@ -1,219 +1,140 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>HonestStack — World Cup 2026 short-form football news, in Egyptian Arabic</title>
-  <meta name="description" content="HonestStack is an automated short-form video studio producing rapid-fire World Cup 2026 football roundups in colloquial Egyptian Arabic, published to TikTok, Instagram, and YouTube — four times a day, hosted by a Pharaoh mascot.">
-  <link rel="icon" type="image/x-icon" href="/favicon.ico">
-  <link rel="icon" type="image/png" sizes="any" href="/favicon.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <meta name="theme-color" content="#0E1B2C">
-  <meta property="og:title" content="HonestStack — World Cup 2026 football news, in Egyptian Arabic">
-  <meta property="og:description" content="Rapid-fire World Cup 2026 roundups hosted by a Pharaoh mascot — colloquial Egyptian Arabic, four times a day.">
-  <meta property="og:type" content="website">
-  <meta property="og:url" content="https://honeststack.co.uk">
-  <meta property="og:image" content="https://honeststack.co.uk/favicon.png">
-  <meta name="twitter:card" content="summary_large_image">
-  <link rel="stylesheet" href="/assets/site.css">
-  <style>
-    /* Home-page specific */
-    .hero {
-      padding: 88px 24px 72px;
-      background:
-        radial-gradient(900px 520px at 78% 28%, rgba(244, 194, 13, 0.10), transparent 60%),
-        radial-gradient(720px 480px at 8% 22%, rgba(30, 48, 80, 0.65), transparent 65%);
-    }
-    .hero-wrap {
-      max-width: 1120px; margin: 0 auto;
-      display: grid; grid-template-columns: 1.15fr 1fr; gap: 56px; align-items: center;
-    }
-    .kicker {
-      display: inline-block;
-      color: #F4C20D; font-size: 12px; font-weight: 700;
-      letter-spacing: 2px; text-transform: uppercase;
-      margin-bottom: 18px;
-    }
-    .hero h1 {
-      font-size: 48px; line-height: 1.08; color: #ffffff;
-      letter-spacing: -1.2px; margin-bottom: 22px; font-weight: 700;
-    }
-    .hero h1 .accent { color: #F4C20D; }
-    .lede { color: #cbd5e1; font-size: 17px; line-height: 1.65; max-width: 560px; margin-bottom: 30px; }
-    .lede .ar { font-size: 16px; color: #94a3b8; direction: rtl; }
-    .hero-art { display: flex; justify-content: center; }
-    .hero-card {
-      background: #ffffff;
-      border-radius: 28px;
-      padding: 28px 24px 12px;
-      max-width: 360px; width: 100%;
-      box-shadow:
-        0 0 80px rgba(244, 194, 13, 0.20),
-        0 30px 60px rgba(0, 0, 0, 0.55);
-      position: relative;
-    }
-    .hero-card img { width: 100%; height: auto; }
-    .hero-card-tag {
-      position: absolute; bottom: 18px; left: 50%; transform: translateX(-50%);
-      background: #0E1B2C; color: #F4C20D;
-      font-size: 11px; font-weight: 700; letter-spacing: 1.5px; text-transform: uppercase;
-      padding: 6px 14px; border-radius: 999px;
-      border: 1px solid #243a55;
-    }
-    @media (max-width: 860px) {
-      .hero { padding: 56px 24px 52px; }
-      .hero-wrap { grid-template-columns: 1fr; text-align: center; gap: 40px; }
-      .hero h1 { font-size: 34px; letter-spacing: -0.8px; }
-      .lede { margin-left: auto; margin-right: auto; }
-      .cta-row { justify-content: center; }
-      .hero-art { order: -1; }
-      .hero-card { max-width: 260px; }
-    }
-    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 36px; }
-    .step { background: #162438; border: 1px solid #243a55; border-radius: 16px; padding: 24px 22px 22px; transition: border-color 0.2s ease, transform 0.2s ease; }
-    .step:hover { border-color: rgba(244, 194, 13, 0.4); transform: translateY(-3px); }
-    .step-n { color: #F4C20D; font-size: 12px; font-weight: 800; letter-spacing: 2px; margin-bottom: 12px; }
-    .step h3 { color: #ffffff; font-size: 18px; margin-bottom: 8px; font-weight: 700; }
-    .step p { font-size: 14.5px; color: #94a3b8; margin: 0; line-height: 1.55; }
-    @media (max-width: 900px) { .steps { grid-template-columns: 1fr 1fr; } }
-    @media (max-width: 520px) { .steps { grid-template-columns: 1fr; } }
-    .plat-row { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 28px; }
-    .plat { padding: 16px 28px; border-radius: 12px; background: #162438; border: 1px solid #243a55; color: #ffffff; font-weight: 600; font-size: 16px; display: inline-flex; align-items: center; gap: 10px; }
-    .plat .dot { width: 8px; height: 8px; border-radius: 50%; background: #F4C20D; }
-    .voice { background: linear-gradient(180deg, transparent 0%, #0a1422 100%); }
-    .voice .quote { max-width: 760px; margin: 32px 0 0; padding: 28px 32px; background: #162438; border: 1px solid #243a55; border-radius: 16px; direction: rtl; font-size: 19px; line-height: 1.8; color: #e2e8f0; }
-    .voice .quote .credit { direction: ltr; text-align: left; color: #94a3b8; font-size: 12px; letter-spacing: 1px; text-transform: uppercase; margin-top: 16px; }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Stack: fixed-price supplement label compliance check for Great Britain</title>
+<meta name="description" content="Send one food supplement label or product listing. A person checks it against the GB rules on claims, labelling and advertising and sends a written report with a suggested fix for each issue. £99 per product.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%231d2bd8'/%3E%3Ctext x='32' y='42' font-family='Georgia,serif' font-size='28' font-weight='bold' fill='%23ffffff' text-anchor='middle'%3EHS%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d0e18);--ink:light-dark(#14110f,#ecebf2);--soft:light-dark(#55524f,#a9a8b8);--acc:light-dark(#1d2bd8,#8b95ff);--zone:light-dark(#f2f3f7,#161827);--line:light-dark(#dcdde4,#2a2d42);--sans:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;--serif:Georgia,"Times New Roman",serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 var(--sans);overflow-x:clip}
+h1,h2{font-family:var(--serif);font-weight:500;line-height:1.1;margin:0}
+p{margin:0}
+a{color:var(--acc)}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1080px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.mark{font-family:var(--serif);font-weight:600;font-size:22px;letter-spacing:.01em;color:var(--ink);text-decoration:none}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:clamp(24px,5vw,56px)}
+.hero h1{font-size:clamp(32px,5.4vw,52px);line-height:1.08;overflow-wrap:break-word}
+.lede{margin-top:18px;font-size:17px;color:var(--soft);max-width:34em}
+.cta{margin-top:28px;display:flex;flex-wrap:wrap;align-items:center;gap:10px 14px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;background:var(--acc);color:light-dark(#fff,#0d0e18);font-weight:600;text-decoration:none;font-size:17px}
+.btn:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.note{font-size:14px;color:var(--soft);max-width:22em}
+figure{margin:0}
+figure svg{width:100%;height:auto;display:block}
+figcaption{font-size:13px;color:var(--soft);margin-top:8px}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr)}}
+
+.checks{background:var(--zone)}
+.checks h2,.how h2{font-size:clamp(28px,3.6vw,38px)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px);margin-top:28px}
+.grid3 h3{font-size:17px;margin:0 0 6px;font-weight:600}
+.grid3 p{color:var(--soft);font-size:16px}
+@media(max-width:760px){.grid3{grid-template-columns:minmax(0,1fr)}}
+
+.how ol{list-style:none;padding:0;margin:28px 0 0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,3vw,32px)}
+.how li{border-top:2px solid var(--acc);padding-top:14px}
+.how li b{display:block;font-weight:600;margin-bottom:4px}
+.how li span{color:var(--soft)}
+.price{margin-top:clamp(32px,5vw,56px);display:flex;flex-wrap:wrap;align-items:baseline;gap:8px 24px;border-top:1px solid var(--line);padding-top:24px}
+.price strong{font-family:var(--serif);font-weight:500;font-size:clamp(40px,6vw,56px);line-height:1}
+.price .cta{margin-top:0}
+@media(max-width:760px){.how ol{grid-template-columns:minmax(0,1fr)}}
+
+footer{background:var(--zone);font-size:14px;color:var(--soft)}
+footer .wrap{display:grid;gap:10px}
+footer p:first-child{color:var(--ink);font-size:15px}
+footer a{color:inherit}
+</style>
 </head>
 <body>
-  <header class="nav">
-    <div class="nav-wrap">
-      <a href="/" class="brand">
-        <img src="/favicon.png" alt="">
-        <span>HonestStack</span>
-      </a>
-      <nav>
-        <a href="/episodes.html">Episodes</a>
-        <a href="/about.html">About</a>
-        <a href="/faq.html">FAQ</a>
-        <a href="/contact.html" class="always-show">Contact</a>
-      </nav>
-    </div>
-  </header>
 
-  <section class="hero">
-    <div class="hero-wrap">
-      <div class="hero-text">
-        <div class="kicker">FIFA World Cup 2026</div>
-        <h1>The football roundup,<br>every six hours,<br><span class="accent">in your accent.</span></h1>
-        <p class="lede">
-          HonestStack is an automated short-form video studio. It scrapes every meaningful World Cup 2026 story, writes a rapid-fire roundup in colloquial Egyptian Arabic <span class="ar">(عامية مصرية)</span>, and publishes it to TikTok, Instagram, and YouTube — four times a day. Same Pharaoh. Same voice. No filler.
-        </p>
-        <div class="cta-row">
-          <a href="/episodes.html" class="btn-primary">Watch episodes</a>
-          <a href="/about.html" class="btn-secondary">Learn more</a>
-        </div>
-      </div>
-      <div class="hero-art">
-        <div class="hero-card">
-          <img src="/assets/pharaoh.png" alt="HonestStack's Pharaoh mascot — the show's animated Egyptian host">
-          <div class="hero-card-tag">Your host</div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="band">
+<div class="wrap">
+<header><a class="mark" href="/">Honest Stack</a></header>
+<section class="hero">
+<div>
+<h1>A fixed-price compliance check for your supplement label, made for Great Britain</h1>
+<p class="lede">Send us one label or product listing. A person checks it against the GB rules on claims, labelling and advertising and sends you a written report of each issue with a suggested fix.</p>
+<div class="cta">
+<a class="btn" href="mailto:hello@honeststack.co.uk?subject=Label%20check%20order" id="cta-top">Check my label, £99</a>
+<span class="note">Order by email. We reply with an invoice and payment details.</span>
+</div>
+</div>
+<figure>
+<svg viewBox="0 0 440 340" role="img" aria-label="Drawing of a supplement label with three issues marked on it">
+<rect x="0" y="0" width="440" height="340" rx="14" fill="var(--zone)"/>
+<rect x="34" y="34" width="232" height="272" rx="10" fill="var(--bg)" stroke="var(--line)" stroke-width="2"/>
+<rect x="56" y="58" width="120" height="14" rx="3" fill="var(--ink)"/>
+<rect x="56" y="82" width="180" height="8" rx="3" fill="var(--line)"/>
+<rect x="56" y="98" width="150" height="8" rx="3" fill="var(--line)"/>
+<rect x="52" y="122" width="196" height="30" rx="5" fill="none" stroke="var(--acc)" stroke-width="2.5"/>
+<rect x="60" y="133" width="160" height="8" rx="3" fill="var(--soft)"/>
+<rect x="56" y="172" width="188" height="64" rx="4" fill="var(--zone)" stroke="var(--line)"/>
+<rect x="66" y="184" width="100" height="6" rx="3" fill="var(--line)"/>
+<rect x="66" y="198" width="160" height="6" rx="3" fill="var(--line)"/>
+<rect x="66" y="212" width="130" height="6" rx="3" fill="var(--line)"/>
+<rect x="52" y="250" width="196" height="38" rx="5" fill="none" stroke="var(--acc)" stroke-width="2.5" stroke-dasharray="6 5"/>
+<rect x="60" y="262" width="110" height="6" rx="3" fill="var(--line)"/>
+<line x1="248" y1="137" x2="290" y2="110" stroke="var(--acc)" stroke-width="2"/>
+<line x1="244" y1="204" x2="290" y2="204" stroke="var(--acc)" stroke-width="2"/>
+<line x1="248" y1="269" x2="290" y2="296" stroke="var(--acc)" stroke-width="2"/>
+<g font-family="system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif" font-size="15" fill="var(--ink)">
+<text x="294" y="98">Health claim not</text><text x="294" y="114">on the GB register</text>
+<text x="294" y="200">Vitamin amount</text><text x="294" y="216">missing %NRV</text>
+<text x="294" y="292">Do not exceed</text><text x="294" y="308">warning missing</text>
+</g>
+</svg>
+<figcaption>Illustration only. Not a real product or report.</figcaption>
+</figure>
+</section>
+</div>
+</div>
 
-  <section class="section">
-    <h2>What HonestStack <span class="accent">is</span></h2>
-    <p>
-      HonestStack is a content studio built around one show: a daily World Cup 2026 roundup, hosted by a 2D animated Egyptian Pharaoh and narrated in colloquial Egyptian Arabic. Five to seven football stories per video — the upsets, the squad shocks, the records, the goals — delivered fast, with the wit of a friend reacting to the news with you, not a reporter reading it at you.
-    </p>
-    <p>
-      Behind the scenes, HonestStack watches the football web continuously, clusters the day's stories, scores them by virality and drama, writes the script in a real Egyptian voice, illustrates each beat with a verified player photo or original brand-styled artwork, and ships the finished short-form video to your feed. Four roundups a day, every day of the tournament — see them on the <a href="/episodes.html">Episodes</a> page.
-    </p>
-  </section>
+<section class="band checks">
+<div class="wrap">
+<h2>What we check</h2>
+<div class="grid3">
+<div><h3>Health and nutrition claims</h3><p>Every claim is compared with the <a href="https://www.gov.uk/government/publications/nutrition-and-health-claims-from-1-january-2021">Great Britain nutrition and health claims register</a> and its conditions of use.</p></div>
+<div><h3>Mandatory labelling</h3><p>The information the GB food supplement labelling rules require, such as the name "food supplement", the recommended daily portion, the required warning statements, and nutrient amounts per daily portion with % of reference value where it applies.</p></div>
+<div><h3>Advertising wording</h3><p>Listing and marketing text against <a href="https://www.asa.org.uk/type/non_broadcast/code_section/15.html">Section 15 of the CAP Code</a> on food, food supplements and associated health or nutrition claims.</p></div>
+</div>
+</div>
+</section>
 
-  <section class="section">
-    <h2>How it <span class="accent">works</span></h2>
-    <div class="steps">
-      <div class="step">
-        <div class="step-n">01 · SCRAPE</div>
-        <h3>The football web</h3>
-        <p>Every six hours, HonestStack pulls fresh stories from public sources — major outlets and tier-one journalists.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">02 · SCRIPT</div>
-        <h3>The voice</h3>
-        <p>The day's stories are clustered, scored, and written into a tight 5-to-7 story roundup in colloquial Egyptian Arabic — one breath of news, jokes, and reactions.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">03 · RENDER</div>
-        <h3>The Pharaoh</h3>
-        <p>The mascot narrates. Each story gets a verified real photo or an original brand-styled illustration. A finished short-form MP4 in minutes.</p>
-      </div>
-      <div class="step">
-        <div class="step-n">04 · PUBLISH</div>
-        <h3>Your feed</h3>
-        <p>Out to TikTok, Instagram Reels, and YouTube Shorts. Four videos a day, every day of the tournament.</p>
-      </div>
-    </div>
-  </section>
+<section class="band how">
+<div class="wrap">
+<h2>How it works</h2>
+<ol>
+<li><b>Send your label or listing</b><span>One product per check: artwork, a photo of the pack, or your listing text.</span></li>
+<li><b>Checked rule by rule</b><span>Every finding names the rule it comes from and links to the official source. A person reviews every report before it reaches you.</span></li>
+<li><b>Get your written report</b><span>Each issue found, the rule it relates to and a suggested fix. Delivered within 5 working days of receiving your complete material.</span></li>
+</ol>
+<div class="price">
+<strong>£99</strong><span>per product, fixed price</span>
+<div class="cta">
+<a class="btn" href="mailto:hello@honeststack.co.uk?subject=Label%20check%20order" id="cta-bottom">Check my label, £99</a>
+<span class="note">Order by email. We reply with an invoice and payment details.</span>
+</div>
+</div>
+</div>
+</section>
 
-  <section class="section voice">
-    <h2>The <span class="accent">voice</span></h2>
-    <p>
-      The host doesn't sound like a news anchor. He sounds like the friend who just saw a clip and grabbed you to react to it.
-    </p>
-    <div class="quote">
-      «نِمتوا؟ طب أنا هَحكيلكوا. أنا صَحيت الفجر عشان اتفَرّج. مَحمد صَلاح وَدّع Liverpool وهو بَيعَيّط — وأنا قاعد بَعيّط معاه.»
-      <div class="credit">— a real roundup, opening segment</div>
-    </div>
-  </section>
+<footer class="band">
+<div class="wrap">
+<p>This is a compliance review, not legal advice.</p>
+<p>Contact: <a href="mailto:hello@honeststack.co.uk">hello@honeststack.co.uk</a></p>
+<p><a href="legal.html">Terms, privacy and legal details</a></p>
+<p>Honest Stack is a trading name of Marwan Elmasry, sole trader.</p>
+</div>
+</footer>
 
-  <section class="section">
-    <h2>Where to <span class="accent">watch</span></h2>
-    <p>HonestStack publishes natively to each platform — no cross-watermarks, no re-shares.</p>
-    <div class="plat-row">
-      <div class="plat"><span class="dot"></span>TikTok</div>
-      <div class="plat"><span class="dot"></span>Instagram Reels</div>
-      <div class="plat"><span class="dot"></span>YouTube Shorts</div>
-    </div>
-    <p style="margin-top: 22px;">
-      <a href="/episodes.html" class="btn-primary">See recent episodes →</a>
-    </p>
-  </section>
-
-  <footer class="foot">
-    <div class="foot-wrap">
-      <div class="foot-brand">
-        <img src="/favicon.png" alt="">
-        <div>
-          <div class="wordmark-lg">HonestStack</div>
-          <div class="tag">World Cup 2026 short-form video studio — Egyptian Arabic.</div>
-        </div>
-      </div>
-      <div class="foot-col">
-        <div class="h">Site</div>
-        <a href="/">Home</a>
-        <a href="/episodes.html">Episodes</a>
-        <a href="/about.html">About</a>
-        <a href="/faq.html">FAQ</a>
-      </div>
-      <div class="foot-col">
-        <div class="h">Contact</div>
-        <a href="/contact.html">Contact us</a>
-        <a href="mailto:hello@honeststack.co.uk">hello@honeststack.co.uk</a>
-      </div>
-      <div class="foot-col">
-        <div class="h">Legal</div>
-        <a href="/legal/honeststack-terms.html">Terms of Service</a>
-        <a href="/legal/honeststack-privacy.html">Privacy Policy</a>
-      </div>
-    </div>
-    <div class="copy">
-      <div>&copy; 2026 HonestStack. All rights reserved.</div>
-      <div>honeststack.co.uk</div>
-    </div>
-  </footer>
 </body>
 </html>
