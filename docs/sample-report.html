@@ -47,6 +47,8 @@ table{width:100%;border-collapse:collapse;font-size:15px;margin-top:8px}
 th,td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line)}
 th{font-weight:600;background:var(--zone)}
 .tbl{overflow-x:auto}
+.fixes td:nth-child(5){font-weight:600}
+.fixes td:nth-child(4){color:var(--soft)}
 .f{border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin-top:16px}
 .f header{display:flex;gap:8px 12px;align-items:baseline;flex-wrap:wrap;justify-content:flex-start}
 .sev{font-size:13px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:4px;border:1px solid currentColor}
@@ -75,7 +77,7 @@ footer a{color:inherit}
 <header><a class="mark" href="/">Honest Stack</a></header>
 <main>
 <h1>Sample report: what you get back</h1>
-<p class="lede">This is a complete worked example of our written report. Every finding names what we saw, the GB rule it relates to and a suggested fix you can use.</p>
+<p class="lede">This is a complete worked example of our written report. Every finding names what we saw, the GB rule it relates to, with a link to the source, and a suggested fix. A fix sheet puts every change in one table.</p>
 <p class="flag"><b>Invented product.</b> The brand, company and product below are made up to show the format. They are not a real business or a real customer, and any likeness to a real product is unintended.</p>
 
 <dl class="meta">
@@ -104,119 +106,150 @@ footer a{color:inherit}
 <div class="tbl"><table>
 <thead><tr><th>Severity</th><th>Count</th><th>Findings</th></tr></thead>
 <tbody>
-<tr><td>High</td><td>5</td><td>F1 to F5</td></tr>
-<tr><td>Medium</td><td>5</td><td>F6 to F10</td></tr>
+<tr><td>High</td><td>7</td><td>F1 to F7</td></tr>
+<tr><td>Medium</td><td>4</td><td>F8 to F11</td></tr>
 <tr><td>Not verifiable</td><td>1</td><td>Text size on the printed label</td></tr>
 </tbody></table></div>
 <p style="margin-top:14px"><b>Top three actions</b></p>
 <ol>
 <li>Change "Dietary supplement" to "Food supplement" on the front panel (F1).</li>
-<li>Remove the anxiety, sleep and "boost" wording and use the authorised claims given below (F2, F3, F4).</li>
+<li>Remove the anxiety, sleep and "boost" wording and use the authorised claims in the fix sheet (F2, F3, F4).</li>
 <li>Add the three mandatory warning statements to the product page (F5).</li>
 </ol>
-<p class="note" style="margin-top:10px">High: likely breach of a statutory rule or a CAP Code rule. Medium: probably needs a change. Low: good practice only.</p>
+<p class="note" style="margin-top:10px">High: likely breach of a statutory rule or a CAP Code rule. Medium: probably needs a change. Low: good practice only. Severity follows our published review checklist; the checklist reference is shown on each finding.</p>
+</section>
+
+<section>
+<h2>Fix sheet: what to change</h2>
+<p class="lede" style="margin-top:0">Every change in one table, ready to pass to your designer or paste into your listing. The wording is suggested; you decide what goes on your product.</p>
+<div class="tbl"><table class="fixes">
+<thead><tr><th>ID</th><th>Where</th><th>Action</th><th>Current text</th><th>Suggested wording</th></tr></thead>
+<tbody>
+<tr><td>F1</td><td>Label, front</td><td>Replace</td><td>Dietary supplement</td><td>Food supplement</td></tr>
+<tr><td>F2</td><td>Listing, bullet 1 and FAQ 3</td><td>Replace</td><td>Helps relieve anxiety and stress / can help with low mood</td><td>Magnesium and vitamin B6 contribute to normal psychological function</td></tr>
+<tr><td>F3</td><td>Label, front; listing title</td><td>Replace</td><td>Boosts energy levels</td><td>Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
+<tr><td>F4</td><td>Listing, bullet 3</td><td>Delete</td><td>Helps you sleep better, naturally</td><td>(none: no authorised claim)</td></tr>
+<tr><td>F5</td><td>Listing, below the amounts</td><td>Add</td><td>(missing)</td><td>Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied diet. Store out of the reach of young children.</td></tr>
+<tr><td>F6</td><td>Label, amounts table</td><td>Replace</td><td>Magnesium citrate 750 mg</td><td>Magnesium 120 mg (32% NRV*)</td></tr>
+<tr><td>F7</td><td>Listing, heading</td><td>Replace</td><td>Supports total wellbeing</td><td>Supports total wellbeing: magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
+<tr><td>F8</td><td>Label, directions</td><td>Replace</td><td>Take 1 to 2 capsules daily</td><td>Take 2 capsules daily</td></tr>
+<tr><td>F9</td><td>Label, amounts table</td><td>Replace</td><td>Vitamin D3 10 µg (400 IU), 100% NRV</td><td>Vitamin D 10 µg (400 IU), 200% NRV*</td></tr>
+<tr><td>F10</td><td>Label and listing, name</td><td>Keep with claims, or rename at reprint</td><td>Calm &amp; Energy Boost</td><td>Put the F2 and F3 claims next to the name</td></tr>
+<tr><td>F11</td><td>Label and listing, near the claims</td><td>Add</td><td>(missing)</td><td>Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</td></tr>
+</tbody></table></div>
+<p class="note" style="margin-top:8px">*NRV = Nutrient Reference Value. Add this line under the amounts table.</p>
 </section>
 
 <section>
 <h2>3. Findings</h2>
 
 <article class="f">
-<header><span class="sev h">High</span><h3>F1. Product not named as a "food supplement"</h3><span class="where">Label</span></header>
+<header><span class="sev h">High</span><h3>F1. Product not named as a "food supplement"</h3><span class="where">Label · check B1</span></header>
 <dl>
 <dt>What we saw</dt><dd><q>Dietary supplement</q> on the front panel. The words "food supplement" appear nowhere on the pack.</dd>
-<dt>The rule</dt><dd>Food Supplements (England) Regulations 2003, reg 6(1), and the matching Scottish and Welsh regulations: the product must be sold under the name "food supplement". FSA guidance for businesses states it "must be labelled as 'food supplement' and not 'dietary supplement'".</dd>
-<dt>Why it matters</dt><dd>The name of the food is a mandatory particular. Trading Standards check it first.</dd>
+<dt>The rule</dt><dd><a href="https://www.legislation.gov.uk/uksi/2003/1387/regulation/6">Food Supplements (England) Regulations 2003, reg 6(1)</a>, and the matching Scottish and Welsh regulations: the product must be sold under the name "food supplement". <a href="https://www.gov.uk/government/publications/food-supplements-guidance-for-businesses/food-supplements">FSA guidance for businesses</a> states it "must be labelled as 'food supplement' and not 'dietary supplement'".</dd>
+<dt>Why it matters</dt><dd>The name of the food is a mandatory particular, and this one is set by law.</dd>
 <dt>Suggested fix</dt><dd class="fix">Replace with "Food supplement" on the front panel.</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev h">High</span><h3>F2. Anxiety and low mood claims</h3><span class="where">Listing</span></header>
+<header><span class="sev h">High</span><h3>F2. Anxiety, stress and low mood claims</h3><span class="where">Listing · checks E1, D2</span></header>
 <dl>
 <dt>What we saw</dt><dd><q>Helps relieve anxiety and stress</q> (bullet 1) and <q>can help with low mood</q> (FAQ 3).</dd>
-<dt>The rule</dt><dd>Food information must not attribute to a food the property of preventing, treating or curing a human disease (Reg (EU) 1169/2011 Art 7(3), assimilated). CAP Code 15.6.2 bans the same in advertising. Only authorised claims may be used (Reg (EC) 1924/2006 Art 10(1); CAP Code 15.1.1). The GB register lists a claim to "moderate signs of anxiety" linked to magnesium content as <b>non-authorised</b>.</dd>
-<dt>Why it matters</dt><dd>Anxiety and low mood are medical conditions, so this wording presents the product as a treatment. It is the most serious issue in this report.</dd>
-<dt>Suggested fix</dt><dd class="fix">Remove both. If you want a mood-related claim, use the authorised wording: "Magnesium and vitamin B6 contribute to normal psychological function" (GB register, magnesium entry IDs 245, 246; vitamin B6 entry ID 77). The product meets the condition of use (at least a "source of" each nutrient, see section 4).</dd>
+<dt>The rule</dt><dd>Food information must not attribute to a food the property of preventing, treating or curing a human disease (<a href="https://www.legislation.gov.uk/eur/2011/1169/article/7">Reg (EU) 1169/2011 Art 7(3)</a>); <a href="https://www.asa.org.uk/type/non_broadcast/code_section/15.html">CAP Code 15.6.2</a> says the same for advertising. Only authorised health claims may be used (<a href="https://www.legislation.gov.uk/eur/2006/1924/article/10">Reg (EC) 1924/2006 Art 10(1)</a>; CAP Code 15.1.1). In the <a href="https://www.gov.uk/government/publications/great-britain-nutrition-and-health-claims-nhc-register">GB register</a>, no authorised claim for magnesium, vitamin B6 or vitamin D refers to anxiety, stress or mood, and a vitamin B6 mood claim is listed as non-authorised (entry 185).</dd>
+<dt>Why it matters</dt><dd>"Relieves anxiety" is likely to be read as treating a condition. All three phrases are, in any case, unauthorised health claims.</dd>
+<dt>Suggested fix</dt><dd class="fix">Remove all three. If you want a mood-related claim, use the authorised wording: "Magnesium and vitamin B6 contribute to normal psychological function" (GB register: magnesium entries 245, 246; vitamin B6 entry 77). The product meets the condition of use (at least a "source of" each nutrient, see section 4).</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev h">High</span><h3>F3. "Boosts energy" goes beyond the authorised claim</h3><span class="where">Label and listing</span></header>
+<header><span class="sev h">High</span><h3>F3. "Boosts energy" goes beyond the authorised claim</h3><span class="where">Label and listing · check D4</span></header>
 <dl>
 <dt>What we saw</dt><dd><q>Boosts energy levels</q> on the front panel and in the page title.</dd>
-<dt>The rule</dt><dd>Claims must use authorised wording or wording with the same meaning to the consumer (Reg (EC) 1924/2006 Art 10(1); CAP Code 15.1.1). Claims must be presented "without exaggeration" (CAP Code 15.1). No authorised claim for these nutrients says "boost".</dd>
-<dt>Why it matters</dt><dd>"Boost" promises more than the authorised claim says. Claims are compared word for word with the register.</dd>
-<dt>Suggested fix</dt><dd class="fix">"Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue" (GB register, magnesium entry ID 244; vitamin B6 entry ID 78).</dd>
+<dt>The rule</dt><dd>Only authorised claims, or claims with the same meaning to the consumer, may be used (Reg (EC) 1924/2006 Art 10(1); <a href="https://www.asa.org.uk/type/non_broadcast/code_section/15.html">CAP Code 15.1.1</a>). Claims must be presented "without exaggeration" (CAP Code 15.1). No authorised claim for these nutrients describes a boost.</dd>
+<dt>Why it matters</dt><dd>"Boost" promises more than any authorised claim for these nutrients says.</dd>
+<dt>Suggested fix</dt><dd class="fix">"Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue" (GB register: magnesium entry 244; vitamin B6 entry 78). Closer to "energy": "Magnesium and vitamin B6 contribute to normal energy-yielding metabolism" (magnesium entries 240, 247, 248; vitamin B6 entries 75, 214).</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev h">High</span><h3>F4. Sleep claim with no authorised basis</h3><span class="where">Listing</span></header>
+<header><span class="sev h">High</span><h3>F4. Sleep claim with no authorised basis</h3><span class="where">Listing · check D2</span></header>
 <dl>
 <dt>What we saw</dt><dd><q>Helps you sleep better, naturally</q> (bullet 3).</dd>
-<dt>The rule</dt><dd>Reg (EC) 1924/2006 Art 10(1); CAP Code 15.1.1 and 15.7. We checked every authorised entry for magnesium, vitamin B6 and vitamin D in the GB register: none relates to sleep.</dd>
+<dt>The rule</dt><dd>Reg (EC) 1924/2006 Art 10(1); <a href="https://www.asa.org.uk/type/non_broadcast/code_section/15.html">CAP Code 15.1.1 and 15.7</a>. We checked every authorised entry for magnesium, vitamin B6 and vitamin D in the <a href="https://www.gov.uk/government/publications/great-britain-nutrition-and-health-claims-nhc-register">GB register</a>: none relates to sleep.</dd>
 <dt>Why it matters</dt><dd>A health claim with no authorised entry cannot be made lawful by rewording it.</dd>
 <dt>Suggested fix</dt><dd class="fix">Remove the sleep claim. There is no replacement wording for these three nutrients.</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev h">High</span><h3>F5. Mandatory warnings missing from the product page</h3><span class="where">Listing</span></header>
+<header><span class="sev h">High</span><h3>F5. Mandatory warnings missing from the product page</h3><span class="where">Listing · check B21</span></header>
 <dl>
 <dt>What we saw</dt><dd>The pack carries the three warning statements. The product page shows none of them.</dd>
-<dt>The rule</dt><dd>For goods sold online, mandatory food information (except the best before date) must be available before purchase (Reg (EU) 1169/2011 Art 14(1)). In our view, for food supplements that includes the statements required by Food Supplements (England) Regulations 2003, reg 6(2)(c) to (e).</dd>
-<dt>Why it matters</dt><dd>Buyers online must see the same mandatory information as buyers in a shop.</dd>
+<dt>The rule</dt><dd>For goods sold online, mandatory food information (except the best before date) must be available before purchase (<a href="https://www.legislation.gov.uk/eur/2011/1169/article/14">Reg (EU) 1169/2011 Art 14(1)</a>). In our view, for food supplements that includes the statements required by <a href="https://www.legislation.gov.uk/uksi/2003/1387/regulation/6">Food Supplements (England) Regulations 2003, reg 6(2)(c) to (e)</a>.</dd>
+<dt>Why it matters</dt><dd>Buyers online should see the same mandatory information as buyers in a shop.</dd>
 <dt>Suggested fix</dt><dd class="fix">Add to the page: "Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied diet. Store out of the reach of young children."</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev m">Medium</span><h3>F6. Daily dose given as a range</h3><span class="where">Label</span></header>
-<dl>
-<dt>What we saw</dt><dd><q>Take 1 to 2 capsules daily</q>, while the amounts table is given per 2 capsules only.</dd>
-<dt>The rule</dt><dd>The label must state the recommended daily portion, and nutrient amounts must be given per recommended daily portion (Food Supplements (England) Regulations 2003, reg 6(2)(b) and 6(3)(c)).</dd>
-<dt>Why it matters</dt><dd>With a range, the buyer cannot tell which amounts and %NRV apply to them.</dd>
-<dt>Suggested fix</dt><dd class="fix">State one daily portion, "Take 2 capsules daily", to match the amounts table.</dd>
-</dl>
-</article>
-
-<article class="f">
-<header><span class="sev m">Medium</span><h3>F7. Vitamin D %NRV is wrong</h3><span class="where">Label</span></header>
-<dl>
-<dt>What we saw</dt><dd><q>Vitamin D3 10 µg (400 IU), 100% NRV</q></dd>
-<dt>The rule</dt><dd>The %NRV must use the reference value in Reg (EU) 1169/2011 Annex XIII, Part A. The GB NRV for vitamin D is 5 µg (Food Supplements (England) Regulations 2003, reg 6(3)(e)).</dd>
-<dt>Why it matters</dt><dd>10 µg ÷ 5 µg × 100 = 200%. The label understates the dose by half.</dd>
-<dt>Suggested fix</dt><dd class="fix">"Vitamin D 10 µg (200% NRV*)", with "*NRV = Nutrient Reference Value" under the table. The IU figure may stay next to µg.</dd>
-</dl>
-</article>
-
-<article class="f">
-<header><span class="sev m">Medium</span><h3>F8. Magnesium amount shows the compound, not the mineral</h3><span class="where">Label</span></header>
+<header><span class="sev h">High</span><h3>F6. Magnesium shown as the compound, with no %NRV</h3><span class="where">Label · checks C3, C7</span></header>
 <dl>
 <dt>What we saw</dt><dd><q>Magnesium citrate 750 mg</q> in the amounts table, with no %NRV.</dd>
-<dt>The rule</dt><dd>The label must give the amount of the nutrient itself per daily portion, with its %NRV (Food Supplements (England) Regulations 2003, reg 6(2)(f), 6(3)(e); NRV for magnesium 375 mg, Reg (EU) 1169/2011 Annex XIII).</dd>
+<dt>The rule</dt><dd>The label must give the amount of the nutrient itself per daily portion, with its %NRV (<a href="https://www.legislation.gov.uk/uksi/2003/1387/regulation/6">Food Supplements (England) Regulations 2003, reg 6(2)(f) and 6(3)(e)</a>). The NRV for magnesium is 375 mg (<a href="https://www.legislation.gov.uk/eur/2011/1169/annex/XIII">Reg (EU) 1169/2011 Annex XIII</a>).</dd>
 <dt>Why it matters</dt><dd>750 mg of magnesium citrate is not 750 mg of magnesium. The supplier sheet gives 120 mg of magnesium per 2 capsules.</dd>
 <dt>Suggested fix</dt><dd class="fix">"Magnesium 120 mg (32% NRV*)". Keep "magnesium citrate" in the ingredients list.</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev m">Medium</span><h3>F9. Product name implies a health claim</h3><span class="where">Label and listing</span></header>
+<header><span class="sev h">High</span><h3>F7. General wellbeing claim on its own</h3><span class="where">Listing · check D6</span></header>
 <dl>
-<dt>What we saw</dt><dd>The product name <q>Calm &amp; Energy Boost</q>.</dd>
-<dt>The rule</dt><dd>A brand or fancy name that may be read as a health claim must be accompanied by a related authorised claim (Reg (EC) 1924/2006 Art 1(3)). CAP Code 15.1 applies to "boost" as in F3.</dd>
-<dt>Why it matters</dt><dd>The name makes two claims before anyone reads the label.</dd>
-<dt>Suggested fix</dt><dd class="fix">Best: drop "Boost" from the name at the next reprint. Until then, place the authorised claims from F2 and F3 next to the name on the front panel and the page.</dd>
+<dt>What we saw</dt><dd><q>Supports total wellbeing</q> (page heading), with no specific claim next to it.</dd>
+<dt>The rule</dt><dd>A general claim about overall good health must be accompanied by a specific authorised claim (<a href="https://www.legislation.gov.uk/eur/2006/1924/article/10">Reg (EC) 1924/2006 Art 10(3)</a>; <a href="https://www.asa.org.uk/type/non_broadcast/code_section/15.html">CAP Code 15.2</a>).</dd>
+<dt>Why it matters</dt><dd>On its own, the heading is an unsupported health claim.</dd>
+<dt>Suggested fix</dt><dd class="fix">Keep it only with one of the authorised claims from F2 or F3 directly beside it.</dd>
 </dl>
 </article>
 
 <article class="f">
-<header><span class="sev m">Medium</span><h3>F10. General wellbeing claim on its own</h3><span class="where">Listing</span></header>
+<header><span class="sev m">Medium</span><h3>F8. Daily dose given as a range</h3><span class="where">Label · check B3</span></header>
 <dl>
-<dt>What we saw</dt><dd><q>Supports total wellbeing</q> (page heading).</dd>
-<dt>The rule</dt><dd>A general claim about overall good health must be accompanied by a specific authorised claim (Reg (EC) 1924/2006 Art 10(3); CAP Code 15.2).</dd>
-<dt>Why it matters</dt><dd>On its own, the heading is an unsupported health claim.</dd>
-<dt>Suggested fix</dt><dd class="fix">Keep it only if one of the authorised claims from F2 or F3 sits directly beside it.</dd>
+<dt>What we saw</dt><dd><q>Take 1 to 2 capsules daily</q>, while the amounts table is given per 2 capsules only.</dd>
+<dt>The rule</dt><dd>The label must state the recommended daily portion, and nutrient amounts must be given per recommended daily portion (<a href="https://www.legislation.gov.uk/uksi/2003/1387/regulation/6">Food Supplements (England) Regulations 2003, reg 6(2)(b) and 6(3)(c)</a>).</dd>
+<dt>Why it matters</dt><dd>With a range, the buyer cannot tell which amounts and %NRV apply to them.</dd>
+<dt>Suggested fix</dt><dd class="fix">State one daily portion, "Take 2 capsules daily", to match the amounts table.</dd>
+</dl>
+</article>
+
+<article class="f">
+<header><span class="sev m">Medium</span><h3>F9. Vitamin D %NRV is wrong</h3><span class="where">Label · check C4</span></header>
+<dl>
+<dt>What we saw</dt><dd><q>Vitamin D3 10 µg (400 IU), 100% NRV</q></dd>
+<dt>The rule</dt><dd>The %NRV must be given (<a href="https://www.legislation.gov.uk/uksi/2003/1387/regulation/6">Food Supplements (England) Regulations 2003, reg 6(3)(e)</a>) using the reference value in <a href="https://www.legislation.gov.uk/eur/2011/1169/annex/XIII">Reg (EU) 1169/2011 Annex XIII</a>, which for vitamin D is 5 µg.</dd>
+<dt>Why it matters</dt><dd>10 µg ÷ 5 µg × 100 = 200%. The amount is stated correctly, but the %NRV is understated by half.</dd>
+<dt>Suggested fix</dt><dd class="fix">"Vitamin D 10 µg (400 IU), 200% NRV*", with "*NRV = Nutrient Reference Value" under the table.</dd>
+</dl>
+</article>
+
+<article class="f">
+<header><span class="sev m">Medium</span><h3>F10. Product name implies a health claim</h3><span class="where">Label and listing · check F1</span></header>
+<dl>
+<dt>What we saw</dt><dd>The product name <q>Calm &amp; Energy Boost</q>.</dd>
+<dt>The rule</dt><dd>A brand or fancy name that may be read as a health claim must be accompanied by a related authorised claim (<a href="https://www.legislation.gov.uk/eur/2006/1924/article/1">Reg (EC) 1924/2006 Art 1(3)</a>). CAP Code 15.1 applies to "boost" as in F3.</dd>
+<dt>Why it matters</dt><dd>The name makes two claims before anyone reads the label.</dd>
+<dt>Suggested fix</dt><dd class="fix">Place the authorised claims from F2 and F3 next to the name on the front panel and the page. Consider dropping "Boost" at the next reprint.</dd>
+</dl>
+</article>
+
+<article class="f">
+<header><span class="sev m">Medium</span><h3>F11. Accompanying diet statement for health claims</h3><span class="where">Label and listing · check D16</span></header>
+<dl>
+<dt>What we saw</dt><dd>Once the authorised claims from F2 and F3 are used, no statement on the importance of a varied and balanced diet and a healthy lifestyle sits with them.</dd>
+<dt>The rule</dt><dd>Health claims must be accompanied by a statement indicating the importance of a varied and balanced diet and a healthy lifestyle (<a href="https://www.legislation.gov.uk/eur/2006/1924/article/10">Reg (EC) 1924/2006 Art 10(2)(a)</a>).</dd>
+<dt>Why it matters</dt><dd>The current "varied diet" warning does not mention a healthy lifestyle.</dd>
+<dt>Suggested fix</dt><dd class="fix">"Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle."</dd>
 </dl>
 </article>
 </section>
@@ -226,21 +259,21 @@ footer a{color:inherit}
 <div class="tbl"><table>
 <thead><tr><th>Check</th><th>What we confirmed</th></tr></thead>
 <tbody>
-<tr><td>Vitamin B6 amount</td><td>1.4 mg per 2 capsules = 100% NRV (NRV 1.4 mg). Correct.</td></tr>
-<tr><td>Conditions of use</td><td>Each nutrient is at least a "source of" (15% NRV per daily portion): magnesium 32%, vitamin B6 100%, vitamin D 200%. So the authorised claims in F2 and F3 may be used.</td></tr>
-<tr><td>Units</td><td>Vitamin D in µg, magnesium and vitamin B6 in mg, as required.</td></tr>
-<tr><td>Ingredients list</td><td>Headed "Ingredients", in descending order of weight, capsule shell named.</td></tr>
-<tr><td>Allergens</td><td>None of the 14 listed allergens is present, per the supplier sheet.</td></tr>
-<tr><td>Warnings on pack</td><td>All three mandatory statements are on the back panel.</td></tr>
-<tr><td>Business name and address</td><td>A UK name and address is on the back panel.</td></tr>
-<tr><td>Best before and lot</td><td>Both are printed on the base.</td></tr>
+<tr><td>Vitamin B6 amount (C4)</td><td>1.4 mg per 2 capsules = 100% NRV (NRV 1.4 mg). Correct.</td></tr>
+<tr><td>Conditions of use (D3)</td><td>Each nutrient is at least a "source of" (15% NRV per daily portion): magnesium 32%, vitamin B6 100%, vitamin D 200%. So the authorised claims in the fix sheet may be used.</td></tr>
+<tr><td>Units (C2)</td><td>Vitamin D in µg, magnesium and vitamin B6 in mg, as required.</td></tr>
+<tr><td>Ingredients list (B8)</td><td>Headed "Ingredients", in descending order of weight, capsule shell named.</td></tr>
+<tr><td>Allergens (B9)</td><td>None of the 14 listed allergens is present, per the supplier sheet.</td></tr>
+<tr><td>Warnings on pack (B4 to B6)</td><td>All three mandatory statements are on the back panel.</td></tr>
+<tr><td>Business name and address (B14)</td><td>A UK name and address is on the back panel.</td></tr>
+<tr><td>Best before and lot (B12, B15)</td><td>Both are printed on the base.</td></tr>
 </tbody></table></div>
 </section>
 
 <section>
 <h2>5. Not verifiable from the inputs</h2>
 <ul>
-<li><b>Text size.</b> Mandatory text must have an x-height of at least 1.2 mm (Reg (EU) 1169/2011 Art 13(2)). The artwork had no print dimensions, so we could not measure it. Send the label size in mm to close this.</li>
+<li><b>Text size (G1).</b> The mandatory particulars must have an x-height of at least 1.2 mm, or 0.9 mm where the largest surface is under 80 cm² (<a href="https://www.legislation.gov.uk/eur/2011/1169/article/13">Reg (EU) 1169/2011 Art 13(2) and (3)</a>). The artwork had no print dimensions, so we could not measure it. Send the label size in mm to close this.</li>
 </ul>
 </section>
 
@@ -250,7 +283,7 @@ footer a{color:inherit}
 <li>This is a compliance review, not legal advice. It is an opinion on the documents listed in section 1, as they stood on the date given.</li>
 <li>It does not guarantee that Trading Standards, the ASA, a marketplace or a retailer will accept the label or listing. If you have a primary authority, its advice takes precedence.</li>
 <li>It relies on the formulation you supplied. We have not tested the product.</li>
-<li>The law is stated as at the date issued. GB food rules are expected to change under the UK-EU SPS Agreement, expected to apply from 1 March 2028. Re-check before reprinting after that date.</li>
+<li>The law is stated as at the date issued. GB rules on food supplements are expected to align with EU rules under the <a href="https://www.gov.uk/government/publications/ukeu-summit-2026-key-documents/uk-eu-summit-2026-explainer-sps-html">UK-EU SPS Agreement</a>, which the UK government says will apply from 1 March 2028, subject to UK and EU procedures. Re-check before reprinting after that date.</li>
 </ul>
 </section>
 
