@@ -1,6 +1,6 @@
 # Honest Stack
 
-> Honest Stack offers a fixed-price compliance check of one food supplement label or product listing for sale in Great Britain, at £99 per product. A person checks the label or listing and sends a written report naming each issue, the rule it relates to and a suggested fix, within 5 working days of receiving the complete material and payment. Business customers only. It is a compliance review, not legal advice.
+> Honest Stack offers a fixed-price compliance check of one food supplement label or product listing for sale in Great Britain, at £99 per product (£149 for a label and listing of the same product, £249 for three products agreed by email, £39 for a re-check of corrected material within 30 days). A person checks the label or listing and sends a written report naming each issue, the rule it relates to and a suggested fix, within 5 working days of receiving the complete material and payment. Business customers only. It is a compliance review, not legal advice.
 
 What is checked:
 - Health and nutrition claims, against the Great Britain nutrition and health claims register and its conditions of use.

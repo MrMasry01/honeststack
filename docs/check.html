@@ -121,7 +121,7 @@ input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:v
 <p class="hint">One check covers one product: all panels of one label, or one product listing.</p>
 <label><input type="radio" name="item" value="label"> The label or pack artwork</label>
 <label><input type="radio" name="item" value="listing"> A product listing (Amazon, TikTok Shop, your website or similar)</label>
-<label><input type="radio" name="item" value="both"> Both the label and a listing for the same product</label>
+<label><input type="radio" name="item" value="both"> Both the label and a listing for the same product (£149)</label>
 </fieldset>
 <fieldset>
 <legend>4. How many products?</legend>
@@ -151,6 +151,7 @@ input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:v
 <script>
 (function(){
 var PAY="https://buy.stripe.com/3cIbJ3dc4eim0R53RA8Zq00";
+var PAY_BOTH="https://buy.stripe.com/00w28t1tma260R587Q8Zq01";
 var MAIL="hello@honeststack.co.uk";
 var form=document.getElementById("fit"),out=document.getElementById("result");
 var names={cat:"1",mkt:"2",item:"3",qty:"4",biz:"5"};
@@ -163,7 +164,7 @@ function show(title,paras,list,cta){
  if(cta){var d=el("div",null,{"class":"cta"});cta.forEach(function(c){d.appendChild(c)});out.appendChild(d)}
  out.className="show";out.focus();
 }
-function payBtn(){return el("a","Pay £99 and send your label",{"class":"btn",href:PAY})}
+function payBtn(both){return both?el("a","Pay £149 and send your label and listing",{"class":"btn",href:PAY_BOTH}):el("a","Pay £99 and send your label",{"class":"btn",href:PAY})}
 function mailLink(subject,text){return el("a",text||("Email "+MAIL),{href:"mailto:"+MAIL+"?subject="+encodeURIComponent(subject)})}
 form.addEventListener("submit",function(ev){
  ev.preventDefault();
@@ -183,11 +184,11 @@ form.addEventListener("submit",function(ev){
  if(cat==="bot"||cat==="mush")notes.push("Many plant and mushroom claims are \"on hold\" in Great Britain and are not on the claims register. We'll report each one and what that means for you, but we can't approve wording that the register does not cover.");
  if(cat==="pro")notes.push("The word \"probiotic\" is treated as a health claim in Great Britain, and there are no authorised claims for live cultures. We'll flag this wording and suggest alternatives.");
  if(cat==="sport")notes.push("Protein powders, sports drinks, bars and meal replacements are usually not food supplements. If yours is one, tell us before you pay and we'll confirm whether it fits.");
- if(item==="both")notes.push("A label and a listing for the same product are two checks, so the total is £198. Pay once for each, or email us to be invoiced.");
  if(qty!=="1"){
-  show("Yes, this fits. Let's agree the list first",["For more than one product, email us the product names and where each one is sold. We'll confirm the total in writing before you pay anything. Each product is £99."],notes,[mailLink("Several products to review","Email us your product list")]);
+  show("Yes, this fits. Let's agree the list first",[qty==="2-5"?"For more than one product, email us the product names and where each one is sold. We'll confirm the total in writing before you pay anything. One product is £99, a label and listing together £149, and three products £249.":"For six or more products, email us the product names and where each one is sold. We'll quote a total in writing before you pay anything."],notes,[mailLink("Several products to review","Email us your product list")]);
   return}
- show("Yes, this fits",["The check costs £99 for one product. After paying, email your label artwork or listing link to "+MAIL+". The 5 working days start once we have both your payment and your complete material."],notes,[payBtn()]);
+ if(item==="both"){show("Yes, this fits",["Checking the label and a listing for the same product costs £149. After paying, email your label artwork and the listing link to "+MAIL+". The 5 working days start once we have both your payment and your complete material."],notes,[payBtn(true)]);return}
+ show("Yes, this fits",["The check costs £99 for one product. After paying, email your label artwork or listing link to "+MAIL+". The 5 working days start once we have both your payment and your complete material."],notes,[payBtn(false)]);
 });
 })();
 </script>
