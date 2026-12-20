@@ -68,6 +68,7 @@ footer .wrap{display:grid;gap:10px}
 footer p:first-child{color:var(--ink);font-size:15px}
 footer a{color:inherit}
 @media(max-width:560px){.meta{grid-template-columns:minmax(0,1fr)}.meta dd{margin-bottom:6px}}
+@media(max-width:640px){.fixes thead{display:none}.fixes tr{display:block;border-bottom:1px solid var(--line);padding:10px 0}.fixes td{display:block;border:0;padding:2px 0}.fixes td::before{content:attr(data-l) ": ";font-weight:400;color:var(--soft);font-size:13px}}
 @media print{.cta,footer,header .mark{display:none}.f{break-inside:avoid}}
 </style>
 </head>
@@ -125,17 +126,17 @@ footer a{color:inherit}
 <div class="tbl"><table class="fixes">
 <thead><tr><th>ID</th><th>Where</th><th>Action</th><th>Current text</th><th>Suggested wording</th></tr></thead>
 <tbody>
-<tr><td>F1</td><td>Label, front</td><td>Replace</td><td>Dietary supplement</td><td>Food supplement</td></tr>
-<tr><td>F2</td><td>Listing, bullet 1 and FAQ 3</td><td>Replace</td><td>Helps relieve anxiety and stress / can help with low mood</td><td>Magnesium and vitamin B6 contribute to normal psychological function</td></tr>
-<tr><td>F3</td><td>Label, front; listing title</td><td>Replace</td><td>Boosts energy levels</td><td>Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
-<tr><td>F4</td><td>Listing, bullet 3</td><td>Delete</td><td>Helps you sleep better, naturally</td><td>(none: no authorised claim)</td></tr>
-<tr><td>F5</td><td>Listing, below the amounts</td><td>Add</td><td>(missing)</td><td>Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied diet. Store out of the reach of young children.</td></tr>
-<tr><td>F6</td><td>Label, amounts table</td><td>Replace</td><td>Magnesium citrate 750 mg</td><td>Magnesium 120 mg (32% NRV*)</td></tr>
-<tr><td>F7</td><td>Listing, heading</td><td>Replace</td><td>Supports total wellbeing</td><td>Supports total wellbeing: magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
-<tr><td>F8</td><td>Label, directions</td><td>Replace</td><td>Take 1 to 2 capsules daily</td><td>Take 2 capsules daily</td></tr>
-<tr><td>F9</td><td>Label, amounts table</td><td>Replace</td><td>Vitamin D3 10 µg (400 IU), 100% NRV</td><td>Vitamin D 10 µg (400 IU), 200% NRV*</td></tr>
-<tr><td>F10</td><td>Label and listing, name</td><td>Keep with claims, or rename at reprint</td><td>Calm &amp; Energy Boost</td><td>Put the F2 and F3 claims next to the name</td></tr>
-<tr><td>F11</td><td>Label and listing, near the claims</td><td>Add</td><td>(missing)</td><td>Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</td></tr>
+<tr><td data-l="ID">F1</td><td data-l="Where">Label, front</td><td data-l="Action">Replace</td><td data-l="Current text">Dietary supplement</td><td data-l="Suggested wording">Food supplement</td></tr>
+<tr><td data-l="ID">F2</td><td data-l="Where">Listing, bullet 1 and FAQ 3</td><td data-l="Action">Replace</td><td data-l="Current text">Helps relieve anxiety and stress / can help with low mood</td><td data-l="Suggested wording">Magnesium and vitamin B6 contribute to normal psychological function</td></tr>
+<tr><td data-l="ID">F3</td><td data-l="Where">Label, front; listing title</td><td data-l="Action">Replace</td><td data-l="Current text">Boosts energy levels</td><td data-l="Suggested wording">Magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
+<tr><td data-l="ID">F4</td><td data-l="Where">Listing, bullet 3</td><td data-l="Action">Delete</td><td data-l="Current text">Helps you sleep better, naturally</td><td data-l="Suggested wording">(none: no authorised claim)</td></tr>
+<tr><td data-l="ID">F5</td><td data-l="Where">Listing, below the amounts</td><td data-l="Action">Add</td><td data-l="Current text">(missing)</td><td data-l="Suggested wording">Do not exceed the recommended daily dose. Food supplements should not be used as a substitute for a varied diet. Store out of the reach of young children.</td></tr>
+<tr><td data-l="ID">F6</td><td data-l="Where">Label, amounts table</td><td data-l="Action">Replace</td><td data-l="Current text">Magnesium citrate 750 mg</td><td data-l="Suggested wording">Magnesium 120 mg (32% NRV*)</td></tr>
+<tr><td data-l="ID">F7</td><td data-l="Where">Listing, heading</td><td data-l="Action">Replace</td><td data-l="Current text">Supports total wellbeing</td><td data-l="Suggested wording">Supports total wellbeing: magnesium and vitamin B6 contribute to the reduction of tiredness and fatigue</td></tr>
+<tr><td data-l="ID">F8</td><td data-l="Where">Label, directions</td><td data-l="Action">Replace</td><td data-l="Current text">Take 1 to 2 capsules daily</td><td data-l="Suggested wording">Take 2 capsules daily</td></tr>
+<tr><td data-l="ID">F9</td><td data-l="Where">Label, amounts table</td><td data-l="Action">Replace</td><td data-l="Current text">Vitamin D3 10 µg (400 IU), 100% NRV</td><td data-l="Suggested wording">Vitamin D 10 µg (400 IU), 200% NRV*</td></tr>
+<tr><td data-l="ID">F10</td><td data-l="Where">Label and listing, name</td><td data-l="Action">Keep with claims, or rename at reprint</td><td data-l="Current text">Calm &amp; Energy Boost</td><td data-l="Suggested wording">Put the F2 and F3 claims next to the name</td></tr>
+<tr><td data-l="ID">F11</td><td data-l="Where">Label and listing, near the claims</td><td data-l="Action">Add</td><td data-l="Current text">(missing)</td><td data-l="Suggested wording">Food supplements should not be used as a substitute for a varied and balanced diet and a healthy lifestyle.</td></tr>
 </tbody></table></div>
 <p class="note" style="margin-top:8px">*NRV = Nutrient Reference Value. Add this line under the amounts table.</p>
 </section>
