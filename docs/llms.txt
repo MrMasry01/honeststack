@@ -4,8 +4,8 @@
 
 What is checked:
 - Health and nutrition claims, against the Great Britain nutrition and health claims register and its conditions of use.
-- Mandatory labelling under the GB food supplement labelling rules (for example the name "food supplement", the recommended daily portion, required warnings, nutrient amounts per daily portion with % of reference value).
-- Listing and advertising wording, against Section 15 of the CAP Code.
+- Mandatory labelling under the GB food supplement labelling rules (for example the name "food supplement", the recommended daily portion, required warnings, nutrient amounts per daily portion with % of reference value) and the general food labelling rules that apply to supplements (for example allergens, text size and what an online listing must show).
+- Listing and advertising wording, against Section 15 of the CAP Code and the Code's general rules on misleading claims and testimonials.
 
 Not covered: medicines, foods for special medical purposes, infant formula, pet products, novel food authorisation questions such as CBD, and labels for Northern Ireland or the European Union.
 
