@@ -85,6 +85,9 @@ input[type=radio]{width:20px;height:20px;margin:2px 0 0;flex:none;accent-color:v
 #result .cta{margin-top:18px}
 .missing{color:var(--acc);font-weight:600}
 </style>
+<link rel="stylesheet" href="effects.css">
+<script src="effects.js" defer></script>
+<script type="speculationrules">{"prerender":[{"where":{"and":[{"href_matches":"/*"},{"not":{"href_matches":"/*.json"}}]},"eagerness":"moderate"}]}</script>
 </head>
 <body>
 <div class="band">
@@ -162,7 +165,7 @@ function show(title,paras,list,cta){
  paras.forEach(function(p){out.appendChild(el("p",p))});
  if(list&&list.length){var ul=el("ul");list.forEach(function(i){ul.appendChild(el("li",i))});out.appendChild(ul)}
  if(cta){var d=el("div",null,{"class":"cta"});cta.forEach(function(c){d.appendChild(c)});out.appendChild(d)}
- out.className="show";out.focus();
+ out.className="";void out.offsetWidth;out.className="show";out.focus();
 }
 function payBtn(both){return both?el("a","Pay £149 and send your label and listing",{"class":"btn",href:PAY_BOTH}):el("a","Pay £99 and send your label",{"class":"btn",href:PAY})}
 function mailLink(subject,text){return el("a",text||("Email "+MAIL),{href:"mailto:"+MAIL+"?subject="+encodeURIComponent(subject)})}

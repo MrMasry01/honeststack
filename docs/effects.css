@@ -1,0 +1,60 @@
+/* Motion for every page. All of it is off when the visitor asks for reduced motion.
+   Resting styles are always fully visible, so nothing depends on an animation running. */
+@media (prefers-reduced-motion:no-preference){
+
+/* 1. Page change: old page leaves fast, new one slides in out of a slight blur */
+@view-transition{navigation:auto}
+.mark{view-transition-name:hs-mark}
+::view-transition-old(root){animation:hs-leave .12s ease-in both}
+::view-transition-new(root){animation:hs-arrive .26s cubic-bezier(.2,.8,.2,1) both}
+@keyframes hs-leave{to{opacity:0;transform:translateX(-14px);filter:blur(4px)}}
+@keyframes hs-arrive{from{opacity:0;transform:translateX(22px);filter:blur(6px)}}
+
+/* 2. Buttons: quick press, and a light that runs round the rim */
+@property --hs-a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.btn{position:relative;transition:transform .14s cubic-bezier(.2,.8,.2,1),box-shadow .2s ease-out}
+.btn::before{content:"";position:absolute;inset:-3px;border-radius:11px;padding:3px;pointer-events:none;opacity:0;
+ background:conic-gradient(from var(--hs-a),transparent 0 52%,#7fd4ff 68%,#c9b6ff 80%,#ffd9c2 90%,transparent 100%);
+ -webkit-mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+ transition:opacity .2s ease-out}
+@keyframes hs-rim{to{--hs-a:360deg}}
+@keyframes hs-rim-once{0%{--hs-a:0deg;opacity:0}15%,75%{opacity:1}100%{--hs-a:400deg;opacity:0}}
+#cta-top::before{animation:hs-rim-once 1.8s .7s ease-in-out}
+.btn:focus-visible::before{opacity:1;animation:hs-rim 1.8s linear infinite}
+@media (hover:hover){
+ .btn:hover{transform:translateY(-1px);box-shadow:0 6px 20px -8px var(--acc)}
+ .btn:hover::before{opacity:1;animation:hs-rim 1.8s linear infinite}
+}
+.btn:active{transform:scale(.965);transition-duration:.06s}
+
+/* 3. Home headline: words arrive one after another, about 0.6s in all.
+   Skipped when the visitor comes back from another page of this site. */
+.w{display:inline-block}
+html:not(.seen) .w{animation:hs-word .3s calc(var(--i)*26ms) cubic-bezier(.2,.8,.2,1) backwards}
+html:not(.seen) .hero .lede{animation:hs-word .32s .2s cubic-bezier(.2,.8,.2,1) backwards}
+html:not(.seen) .hero .cta{animation:hs-word .32s .28s cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes hs-word{from{opacity:0;transform:translateY(.3em);filter:blur(5px)}}
+
+/* 4. Home label drawing: findings are marked one by one, then a highlight follows the pointer */
+html:not(.seen) .find{animation:hs-find .28s calc(.35s + var(--i)*.14s) cubic-bezier(.2,.8,.2,1) backwards}
+@keyframes hs-find{from{opacity:0;transform:translateX(-10px)}}
+.lens{transition:y .22s cubic-bezier(.3,1.25,.5,1),height .22s cubic-bezier(.3,1.25,.5,1),opacity .16s}
+.find{transition:opacity .16s}
+.glow{transition:opacity .2s}
+
+/* 5. Scope check: one highlight slides to the answer you pick, and the result snaps in */
+.pick{transition:transform .2s cubic-bezier(.3,1.25,.5,1),height .2s cubic-bezier(.3,1.25,.5,1),opacity .12s}
+.pick.jump{transition:opacity .12s}
+#result.show{animation:hs-result .24s cubic-bezier(.2,.8,.2,1)}
+@keyframes hs-result{from{opacity:0;transform:translateY(10px) scale(.985);filter:blur(4px)}}
+}
+
+/* States, not motion: these stay for everyone */
+.lens,.glow{opacity:0;pointer-events:none}
+.reading .lens{opacity:.16}
+.lit .glow{opacity:1}
+.reading .find:not(.on){opacity:.4}
+fieldset:has(.pick){position:relative}
+fieldset:has(.pick) label{position:relative}
+.pick{position:absolute;left:8px;right:8px;top:0;height:0;border-radius:8px;background:var(--acc);opacity:0;pointer-events:none}
+.pick.set{opacity:.12}
