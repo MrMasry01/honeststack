@@ -253,8 +253,14 @@ function Engine(d){
  A.categories.forEach(function(g){var u={label:g[0][0],names:g[1],alts:g[1].concat(g[0]).map(needle),group:true};g[0].forEach(function(p){reg(p,u)})});
  for(var name in A.authorised)A.authorised[name].concat(name).forEach(function(p){
   var n=norm(p);(exact[n]=exact[n]||[]).push(name);
-  if(!phrases[n])reg(p,{label:p,names:[p],alts:[needle(p)]});
+  /* the register's full name reads the same entries as its short name */
+  if(!phrases[n])reg(p,p===name&&phrases[norm(A.authorised[name][0])]||{label:p,names:[p],alts:[needle(p)]});
  });
+ /* names in the lists that belong to an ingredient but are too long, mixed or foreign to offer as a name */
+ for(t in A.also){
+  if(!phrases[norm(t)])throw new Error("also: "+t);
+  phrases[norm(t)].alts=phrases[norm(t)].alts.concat(A.also[t].map(needle));
+ }
  function has(s,alts){for(var i=0;i<alts.length;i++)if(s.indexOf(alts[i])>-1)return true;return false}
  var DOSE=/^\d+(mg|g|mcg|ug|kg|iu|ml|kcal|cfu|bn|x)$/;
  function noise(w){return SKIP[w]||FORM[w]||w.length<2||/^\d+$/.test(w)||DOSE.test(w)}
@@ -510,8 +516,8 @@ function render(res){
  next();
  if(x)out.append(group("g-non","Refused on the register",judgeNon(),h.non,card));
  if(o)out.append(group("g-hold","On hold, not authorised",judgeHold(),h.hold,card));
- if(a)out.append(group("g-auth","Authorised on the register",judgeAuth(),h.auth,card));
  if(h.text.length)out.append(group("g-text","Refused or on hold under another name",["These entries are filed under a different ingredient, but their wording mentions a name you searched."],h.text,card));
+ if(a)out.append(group("g-auth","Authorised on the register",judgeAuth(),h.auth,card));
  say.textContent="Entries for "+name+": "+x+" refused, "+o+" on hold, "+a+" authorised.";
 }
 function run(){
