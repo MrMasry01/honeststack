@@ -93,6 +93,13 @@ def main():
                  clean(r["claim_wording_2008"]), clean(r["claim_id"])] for r in csv.DictReader(f)]
     with open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "aliases.json"), encoding="utf-8") as f:
         aliases = json.load(f)
+    # An authorised entry is only ever shown for a name typed out in "authorised". A new register
+    # version may add or rename entries: fail here until each one has been given its names by hand.
+    names = {r[0] for r in health if r[4]}
+    listed = set(aliases["authorised"])
+    if names != listed:
+        raise SystemExit("aliases.json 'authorised' is out of step with the register.\n"
+                         "No names yet: %s\nNo longer on the register: %s" % (sorted(names - listed), sorted(listed - names)))
     counts = {"authorised": sum(1 for r in health if r[4]), "refused": sum(1 for r in health if not r[4]),
               "nutrition": len(nutrition), "onhold": len(hold)}
     data = {"registerDate": a.register_date, "checked": a.checked, "counts": counts,
