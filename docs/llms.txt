@@ -15,6 +15,9 @@ Not covered: medicines, foods for special medical purposes, infant formula, pet 
 - [Scope check](https://honeststack.co.uk/check.html): five questions to confirm a product fits before payment.
 - [Claim lookup](https://honeststack.co.uk/claim-lookup.html): free search of the GB nutrition and health claims register and the on-hold list.
 - [Sample report](https://honeststack.co.uk/sample-report.html): a full worked review of an invented supplement, with a fix sheet and source links.
+- [Can a food supplement say it helps with anxiety, IBS or joint pain?](https://honeststack.co.uk/supplement-health-claims.html): no; what counts as a disease claim in Great Britain, recent ASA rulings and authorised wording, with sources.
+- [What must a food supplement label say in Great Britain?](https://honeststack.co.uk/supplement-label-requirements.html): a checklist of the main mandatory label information, with the regulation behind each item.
+- [For manufacturers, designers and agencies](https://honeststack.co.uk/partners.html): how to send a client's label or listing for review, what to include and what it costs.
 - [Terms and privacy](https://honeststack.co.uk/legal.html): full terms of service and privacy notice.
 
 Contact: hello@honeststack.co.uk

@@ -182,7 +182,7 @@ form.addEventListener("submit",function(ev){
  var notes=[];
  if(mkt==="gbplus")notes.push("We check against the Great Britain rules only. Northern Ireland and the EU follow different rules, and the report won't cover them.");
  if(cat==="bot"||cat==="mush")notes.push("Many plant and mushroom claims are \"on hold\" in Great Britain and are not on the claims register. We'll report each one and what that means for you, but we can't approve wording that the register does not cover.");
- if(cat==="pro")notes.push("The word \"probiotic\" is treated as a health claim in Great Britain, and there are no authorised claims for live cultures. We'll flag this wording and suggest alternatives.");
+ if(cat==="pro")notes.push("The word \"probiotic\" is treated as a health claim in Great Britain, and the register's only authorised claim for live cultures is for yoghurt and fermented milk. We'll flag this wording and suggest alternatives.");
  if(cat==="sport")notes.push("Protein powders, sports drinks, bars and meal replacements are usually not food supplements. If yours is one, tell us before you pay and we'll confirm whether it fits.");
  if(qty!=="1"){
   show("Yes, this fits. Let's agree the list first",[qty==="2-5"?"For more than one product, email us the product names and where each one is sold. We'll confirm the total in writing before you pay anything. One product is £99, a label and listing together £149, and three products £249.":"For six or more products, email us the product names and where each one is sold. We'll quote a total in writing before you pay anything."],notes,[mailLink("Several products to review","Email us your product list")]);
