@@ -59,7 +59,7 @@ main h1{font-size:clamp(30px,4.6vw,44px);margin-top:clamp(20px,4vw,40px);max-wid
 #out:empty{display:none}
 .sum{border-radius:10px;background:var(--zone);padding:18px 20px}
 .sum h2{font-size:clamp(22px,3vw,28px);overflow-wrap:anywhere}
-.sum p{margin-top:10px;max-width:42em}
+.sum p{margin-top:10px;max-width:42em;overflow-wrap:anywhere}
 .sum .also{font-size:14px;color:var(--soft)}
 .tiles{list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(92px,1fr));gap:8px}
 .tiles button,.tiles div{display:block;width:100%;text-align:left;font:inherit;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:10px 12px;min-height:44px}
@@ -153,7 +153,7 @@ footer a{color:inherit}
 <dl>
 <dt>Authorised</dt><dd>The register lists the claim for that nutrient or ingredient, with conditions. It is not a clearance for a product. Your product still has to meet the conditions, and your wording has to keep the same meaning.</dd>
 <dt>Non-authorised</dt><dd>The claim was assessed and refused. The register gives the reason.</dd>
-<dt>On hold</dt><dd>Mostly plant claims that were submitted years ago and never decided. On hold does not mean authorised. <a href="https://www.gov.uk/government/publications/nutrition-and-health-claims-guidance-to-compliance-with-regulation-ec-1924-2006-on-nutrition-and-health-claims-made-on-foods/nutrition-and-health-claims-guidance-to-compliance-with-regulation-ec-19242006">Government guidance</a> covers their use until a decision is made. The register can refuse a claim for the same ingredient, so check both lists.</dd>
+<dt>On hold</dt><dd>Mostly plant claims that were submitted years ago and never decided. On hold does not mean authorised. <a href="https://www.gov.uk/government/publications/nutrition-and-health-claims-guidance-to-compliance-with-regulation-ec-1924-2006-on-nutrition-and-health-claims-made-on-foods/nutrition-and-health-claims-guidance-to-compliance-with-regulation-ec-19242006">Government guidance</a> lets on-hold claims continue in use for now, subject to conditions, until a decision is made. The register can refuse a claim for the same ingredient, so check both lists.</dd>
 <dt>No entry found</dt><dd>GOV.UK says only authorised claims in the register may be used in Great Britain. A missing entry is a warning, not a clearance. The lists also use Latin and chemical names, so try another name before you rely on it.</dd>
 </dl>
 <div class="src">
@@ -181,6 +181,7 @@ var LINKS={
  flex:"https://assets.publishing.service.gov.uk/media/5a7ce1d9ed915d36e95f03ce/health-claims-flexibility-of-wording-principles-UK-19-Dec-2012.pdf",
  art10:"https://www.legislation.gov.uk/eur/2006/1924/article/10",
  art7:"https://www.legislation.gov.uk/eur/2011/1169/article/7",
+ hold:"https://www.gov.uk/government/publications/on-hold-health-claims-on-foods",
  cap:"https://www.asa.org.uk/advice-online/food-health-claims.html"
 };
 
@@ -197,7 +198,7 @@ function norm(s){
   .replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").replace(/\u0142/g,"l").replace(/\u00f8/g,"o")
   .normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  s=s.replace(/\bvitamine?s?\b/g,"vitamin").replace(/\bvit (?=[a-k]\d{0,2}\b)/g,"vitamin ")
-  .replace(/\b([bdkq]) (\d{1,2})\b/g,"$1$2").replace(/\bomega ?(\d)\b/g,"omega $1").replace(/\bvitamin([a-k]\d{0,2})\b/g,"vitamin $1");
+  .replace(/\b([bdkq]|coq) (\d{1,2})\b/g,"$1$2").replace(/\bomega ?(\d)\b/g,"omega $1").replace(/\bvitamin([a-k]\d{0,2})\b/g,"vitamin $1");
  s=s.replace(/\bvitamin ([a-k]\d{0,2}(?: (?:and|or|und|et) [b-k]\d{0,2}\b| [b-k]\d{0,2}\b)+)/g,function(m,l){
   return m+" "+l.split(" ").filter(function(x){return/^[a-k]\d{0,2}$/.test(x)}).map(function(x){return"vitamin "+x}).join(" ")});
  return s.split(" ").map(stem).join(" ");
@@ -223,9 +224,11 @@ function osa(a,b,max){
  }
  return p[b.length];
 }
+/* "blood cholesterol concentrations" is not about mental concentration */
+var BLOOD=/\b(cholesterol|glucose|blood|plasma|calcium|testosterone|carnitine|triglyceride|homocysteine|juice|tomato|decreasing|with|by|most|highest|g|de) concentrat\w*/g;
 function Engine(d){
  var rows=[],i;
- function add(kind,name,text,extra){rows.push({k:kind,n:" "+norm(name)+" ",t:" "+norm(text)+" ",r:extra,i:rows.length})}
+ function add(kind,name,text,extra){rows.push({k:kind,n:" "+norm(name)+" ",t:" "+norm(text).replace(BLOOD,"$1 conc")+" ",r:extra,i:rows.length})}
  d.health.forEach(function(h){add(h[4]?"auth":"non",h[0],h[1]+" . "+h[3],h)});
  d.onhold.forEach(function(h){add("hold",h[0],h[1]+" . "+h[2],h)});
  var stop={};d.aliases.stop.split(" ").forEach(function(w){stop[stem(w)]=1});
@@ -238,10 +241,17 @@ function Engine(d){
   n.split(" ").forEach(function(w){if(w.length>3)known[w]=(known[w]||0)+(u.ing?50:20)});
  }
  d.aliases.ingredients.forEach(function(g){var u={label:g[0],ing:true,names:g,alts:g.map(needle)};g.forEach(function(p){reg(p,u)})});
- d.aliases.expand.forEach(function(g){var u={label:g[0][0],ing:true,names:g[1],alts:g[1].map(needle)};g[0].forEach(function(p){reg(p,u)})});
+ d.aliases.expand.forEach(function(g){var u={label:g[0][0],ing:true,wide:true,names:g[1],alts:g[1].map(needle)};g[0].forEach(function(p){reg(p,u)})});
  d.aliases.effects.forEach(function(g){var u={label:g[0][0],ing:false,names:g[1],alts:g[1].map(needle)};g[0].forEach(function(p){reg(p,u)})});
  /* plant parts and product forms: they narrow a search but never count as the ingredient */
  var PART={};"oil tea juice drink seed root leaf fruit bark flower berry herb rhizome syrup tincture honey milk salt acid gum fatty".split(" ").forEach(function(w){PART[w]=1});
+ var SALT={},MINERAL={},inUse=null;
+ d.aliases.salts.split(" ").forEach(function(w){SALT[stem(w)]=1});
+ d.aliases.minerals.split(" ").forEach(function(w){MINERAL[stem(w)]=1});
+ function exists(w){
+  if(!inUse){inUse=Object.create(null);rows.forEach(function(r){(r.n+r.t).split(" ").forEach(function(x){inUse[x]=1})})}
+  return inUse[w];
+ }
  var vocab=null;
  function words(){
   if(vocab)return vocab;
@@ -252,13 +262,17 @@ function Engine(d){
   return vocab;
  }
  function has(s,alts){for(var i=0;i<alts.length;i++)if(s.indexOf(alts[i])>-1)return true;return false}
+ /* a known effect is looked up in the wording only, never in an ingredient name */
+ function named(r,u){return!(u.known&&u.ing===false)&&has(r.n,u.alts)}
  function hits(u){
   var n=0,t=0;
-  rows.forEach(function(r){if(has(r.n,u.alts))n++;else if(has(r.t,u.alts))t++});
+  rows.forEach(function(r){if(named(r,u))n++;else if(has(r.t,u.alts))t++});
   u.inName=n;u.inText=t;return u;
  }
  function parse(q){
-  var tk=norm(q).split(" ").filter(Boolean),us=[],skipped=[],i=0;
+  var tk=norm(q).split(" ").filter(Boolean),us=[],skipped=[],form=[],i=0;
+  /* "magnesium glycinate": the second word is the form of the mineral, not another ingredient */
+  if(tk.some(function(w){return MINERAL[w]}))tk=tk.filter(function(w){if(SALT[w]&&!(w==="chloride"&&tk.indexOf("sodium")<0&&tk.length===1)){form.push(w);return false}return true});
   while(i<tk.length){
    var found=null,len;
    for(len=Math.min(longest,tk.length-i);len>0;len--){
@@ -268,13 +282,13 @@ function Engine(d){
    if(!found&&!stop[tk[i]]){
     for(var j=0;j<pre.length;j++)if(tk[i].indexOf(pre[j][0])===0){found=pre[j][1];len=1;break}
    }
-   if(found){us.push({label:found.label,ing:found.ing,names:found.names,alts:found.alts,typed:tk.slice(i,i+len).join(" "),known:true});i+=len;continue}
+   if(found){us.push({label:found.label,wide:found.wide,ing:found.ing,names:found.names,alts:found.alts,typed:tk.slice(i,i+len).join(" "),known:true});i+=len;continue}
    var w=tk[i];i++;
    if(w==="vitamin"&&/^[a-z]\d{0,2}$/.test(tk[i]||"")){ /* a vitamin letter that no list uses */
     w+=" "+tk[i++];us.push({label:w,ing:null,names:[w],alts:[" "+w+" "],typed:w,known:false});continue}
    if(stop[w]||(w.length<2)||/^\d+$/.test(w)||/^\d+(mg|g|mcg|ug|kg|iu|ml|kcal)$/.test(w)||/^(mg|mcg|iu|ml|kcal)$/.test(w)){skipped.push(w);continue}
    /* start of a known ingredient name, while still typing */
-   if(w.length>3&&i===tk.length){
+   if(w.length>3&&i===tk.length&&!PART[w]&&!exists(w)){
     var cand=[];
     for(var ph in phrases)if(phrases[ph].ing&&ph.indexOf(w)===0&&cand.indexOf(phrases[ph])<0)cand.push(phrases[ph]);
     if(cand.length===1){us.push({label:cand[0].label,ing:true,names:cand[0].names,alts:cand[0].alts.concat(" "+w),typed:w,known:true});continue}
@@ -284,10 +298,9 @@ function Engine(d){
   var seen=[];us=us.filter(function(u){if(seen.indexOf(u.label)>-1)return false;seen.push(u.label);return true});
   us.forEach(function(u){
    hits(u);
-   if(!u.known&&!u.inName&&!u.inText&&u.typed.length===3){u.alts=[" "+u.typed];hits(u)}
    if(u.ing===null)u.ing=u.inName>0&&u.inName>=u.inText&&!(PART[u.typed]&&us.length>1);
   });
-  return{units:us,skipped:skipped};
+  return{units:us,skipped:skipped,form:form};
  }
  function best(w){return phrases[w]&&phrases[w].ing?norm(phrases[w].label):w}
  function near(w){
@@ -296,20 +309,20 @@ function Engine(d){
   for(var x in v){
    if(stop[x])continue;
    var ds=osa(w,x,max);
-   if(ds<=max&&ds>0)res.push({w:x,d:ds,s:ds*100-(x[0]===w[0]?30:0)-Math.min(v[x],60)/2});
+   if(ds<=max&&ds>0)res.push({w:x,raw:x,d:ds,s:ds*100-(x[0]===w[0]?30:0)-Math.min(v[x],60)/2});
   }
   var used={};
   return res.sort(function(a,b){return a.s-b.s}).filter(function(r){r.w=best(r.w);if(used[r.w])return false;return used[r.w]=1}).slice(0,3);
  }
- var NUT={low:"low",lower:"low",high:"high",rich:"high",source:"source",free:"free",zero:"free",without:"free",no:"noadd",unsweetened:"noadd",reduced:"reduced",less:"reduced",fewer:"reduced",light:"light",lite:"light",natural:"natural",naturally:"natural",contain:"contains",containing:"contains",increased:"increased",more:"increased",added:"added"};
+ var NUT={low:"low",lower:"low",high:"high",rich:"high",source:"source",free:"free",zero:"free",without:"free",no:"noadd",reduced:"reduced",less:"reduced",fewer:"reduced",light:"light",lite:"light",natural:"natural",naturally:"natural",contain:"contains",containing:"contains",increased:"increased",more:"increased",added:"added"};
  var MIN=/\b(vitamin|mineral|calcium|magnesium|zinc|iron|copper|selenium|iodine|manganese|chromium|molybdenum|potassium|phosphoru|phosphorus|fluoride|chloride|biotin|folate|folic|niacin|riboflavin|thiamin|thiamine|pantothenic|b1|b2|b3|b5|b6|b12)/;
  function nutrition(q){
-  var n=norm(q).replace(/blood (sugar|glucose)/g," ").replace(/free radical/g," "),tk=n.split(" "),m={},any=false;
+  var n=norm(q).replace(/\bunsweetened\b/,"no added sugar").replace(/blood (sugar|glucose)/g," ").replace(/free radical/g," "),tk=n.split(" "),m={},any=false;
   tk.forEach(function(w){if(NUT[w]){m[NUT[w]]=1;if(w!=="natural"&&w!=="more"&&w!=="no")any=true}});
   if(m.noadd&&m.added){any=true}else if(m.noadd&&/\bno (sugar|salt|sodium|fat|calory)/.test(n)){m.free=1;any=true}
   var subj={energy:/\b(calory|calorie|kcal)\b/.test(n)||(/\benergy\b/.test(n)&&(m.low||m.reduced||m.free)),
    sat:/\bsaturated\b/.test(n),mono:/\bmono ?(un)?saturated\b/.test(n),poly:/\bpoly ?unsaturated\b/.test(n),unsat:/\bunsaturated\b/.test(n),
-   sugar:/\bsugar\b/.test(n),salt:/\b(salt|sodium)\b/.test(n),fibre:/\b(fibre|fiber)\b/.test(n),protein:/\bprotein\b/.test(n),omega:/\bomega 3\b/.test(n),vm:MIN.test(n)};
+   sugar:/\bsugar\b/.test(n),salt:/\b(salt|sodium)\b/.test(n),fibre:/\b(fibre|fiber)\b/.test(n),protein:/\bprotein\b(?! synthesi)/.test(n),omega:/\bomega 3\b/.test(n),vm:MIN.test(n)};
   subj.fat=/\bfat\b/.test(n)&&!subj.sat&&!subj.mono&&!subj.poly&&!subj.unsat&&!/fat (loss|burn)|burn/.test(n);
   function f(x){return!!x}
   var out=[];
@@ -339,7 +352,7 @@ function Engine(d){
   rows.forEach(function(r){
    var c=0,nm=0;
    us.forEach(function(u){
-    var inN=has(r.n,u.alts),inT=has(r.t,u.alts);
+    var inN=named(r,u),inT=has(r.t,u.alts);
     if(inN||inT)c++;
     if(inN&&u.ing)nm++;
    });
@@ -364,6 +377,11 @@ function Engine(d){
    return res;
   }
   var p=parse(q),fix=norm(q).split(" "),changed=[];
+  /* suggest only names the lists use, and never "glutamine acid" for "glutamic acid" */
+  function worth(x,w){
+   if((" "+norm(q)+" ").indexOf(" "+w+" acid ")>-1&&!rows.some(function(r){return r.n.indexOf(" "+x.raw+" acid ")>-1}))return false;
+   return known[x.raw]?x.d===1||x.raw[0]===w[0]:x.d===1&&words()[x.raw]>=1&&!/ing$/.test(w);
+  }
   p.units.forEach(function(u){
    var seen=u.inName+u.inText;
    if(u.known||seen>2||seen&&u.typed.length<6)return;
@@ -371,19 +389,27 @@ function Engine(d){
    /* the lists contain a few misspellings of their own: treat a rare one as a typo of a known ingredient */
    if(seen)c=c.filter(function(x){return x.d===1&&phrases[x.w]&&phrases[x.w].ing});
    if(!c.length)return;
-   var b=c[0],sure=b.w[0]===u.typed[0]&&(b.d===1&&u.typed.length>4||b.d===2&&u.typed.length>7)&&(!c[1]||c[1].s-b.s>8||c[1].d>b.d);
+   /* only swap a word when one known name is one slip away, or two slips away in a long name */
+   var b=c[0],w=u.typed,ing=phrases[b.w]&&phrases[b.w].ing;
+   var sure=b.raw[0]===w[0]&&(b.d===1&&w.length>3&&(ing||known[b.raw])||b.d===2&&ing&&w.length>8&&b.raw.slice(0,4)===w.slice(0,4))&&!c.slice(1).some(function(x){return x.d<=b.d&&x.raw[0]===w[0]&&known[x.raw]});
    if(sure){changed.push([u.typed,b.w]);fix=fix.map(function(w){return w===u.typed?b.w:w})}
-   else res.near=res.near.concat(c.map(function(x){return norm(q).split(" ").map(function(w){return w===u.typed?x.w:w}).join(" ")}));
+   else res.near=res.near.concat(c.filter(function(x){return worth(x,w)}).map(function(x){return norm(q).split(" ").map(function(w){return w===u.typed?x.w:w}).join(" ")}));
   });
   if(changed.length){res.fixed=changed;p=parse(fix.join(" "))}
   var typed=raw.split(/\s+/);
-  p.units.forEach(function(u){u.shown=u.known?(u.ing?u.label:u.typed):(typed.filter(function(w){return norm(w)===u.typed})[0]||u.typed)});
+  p.units.forEach(function(u){u.shown=u.known?(u.ing&&!u.wide?u.label:u.typed):(typed.filter(function(w){return norm(w)===u.typed})[0]||u.typed)});
   res.near=res.near.filter(function(x,i,a){return a.indexOf(x)===i}).slice(0,3);
   res.nutrition=nutrition(q);
   res.units=p.units;
+  /* wording that only a nutrition claim answers, such as "unsweetened" */
+  if(res.nutrition.length)p.units=res.units=p.units.filter(function(u){return u.typed!=="unsweetened"});
   if(!p.units.length){res.vague=!res.nutrition.length;return res}
   res.dead=p.units.filter(function(u){return u.ing||u.known&&u.ing!==false?!u.inName:!u.inName&&!u.inText});
+  res.form=p.form;
   var live=p.units.filter(function(u){return res.dead.indexOf(u)<0});
+  /* an unknown word may be the ingredient, so stray general words must not stand in for it */
+  res.unknown=res.dead.some(function(u){return!u.known})&&!live.some(function(u){return u.ing&&!PART[u.typed]});
+  if(res.unknown){live.forEach(function(u){if(!u.known)res.dead.push(u)});live=live.filter(function(u){return u.known})}
   /* an ingredient that neither list names: never fill the page with other ingredients' entries */
   if(res.dead.some(function(u){return u.ing})&&!live.some(function(u){return u.ing})){
    res.other=pick(p.units).other.sort(byRank(p.units));res.free=live;return res}
@@ -394,9 +420,11 @@ function Engine(d){
   res.got=got.best;res.live=live;
   res.main=got.main.sort(byRank(live));
   res.other=got.other.sort(byRank(live));
-  /* no single authorised entry covers every word, but some cover part of it */
-  if(live.length>1&&!res.main.some(function(r){return r.k==="auth"}))
-   res.part=live.some(function(u){return rows.some(function(r){return r.k==="auth"&&(got.ing.length?got.ing.some(function(g){return has(r.n,g.alts)}):has(r.n,u.alts)||has(r.t,u.alts))})});
+  /* no authorised entry covers every word, but some cover part of the search */
+  if(live.length>1&&!res.main.some(function(r){return r.k==="auth"})){
+   var pool=got.ing.length?got.ing:live;
+   res.part=pool.map(function(u){return{u:u,n:rows.filter(function(r){return r.k==="auth"&&(named(r,u)||!got.ing.length&&has(r.t,u.alts))}).length}}).filter(function(x){return x.n});
+  }
   return res;
  }
  return{search:search,rows:rows,parse:parse,has:has};
@@ -475,7 +503,7 @@ function judgeAuth(){return["What the register can't tell you, and still needs j
  "whether your copy ties the claim to this ingredient, and not to the product as a whole",
  ["whether the statements that must go with a health claim are there (",link(LINKS.art10,"Article 10(2)"),")"]])]}
 function judgeNon(){return["These claims were assessed and refused. Health claims that are not authorised are prohibited (",link(LINKS.art10,"Article 10(1)"),"). What needs judgement is whether your wording means the same as one of these, or as an authorised claim."]}
-function judgeHold(){return["Nobody has authorised these. ",link(LINKS.dhsc,"Government guidance, section 1.12,")," covers on-hold claims until a decision is made. A listing here does not show that a claim can be used. What still needs judgement:",ul([
+function judgeHold(){return["Nobody has authorised these. ",link(LINKS.hold,"GOV.UK says")," on-hold claims may continue to be used, subject to conditions in ",link(LINKS.dhsc,"its guidance"),", until a decision is made. A listing here does not show that your claim meets them. What still needs judgement:",ul([
  "whether the plant, the part used and the preparation are the same as yours",
  "whether your wording means the same as the wording submitted",
  ["whether you hold good evidence for it. The advertising regulator has ruled against on-hold claims without it (",link(LINKS.cap,"CAP advice"),")"],
@@ -483,13 +511,17 @@ function judgeHold(){return["Nobody has authorised these. ",link(LINKS.dhsc,"Gov
 function notices(q){
  var f=[],n=" "+norm(q)+" ";
  var ill=n.match(/ (anxiety|depress\w*|insomnia|arthrit\w*|adhd|autism|diabet\w*|cancer|tumour|tumor|alzheimer\w*|dementia|asthma|eczema|psoriasis|cystitis|uti|ibs|irritable bowel|osteoporosis|hypertension|flu|influenza|covid\w*|infection|migraine|cure\w*|treat|treats|treating|treatment|heal|disease|menopaus\w*|pm|hot flush|inflammation|inflammatory|anti inflammatory) /);
- if(ill||/\bpms\b/i.test(q))f.push(el("p",{"class":"flag"},"Separate rule: food information may not say or suggest that a food prevents, treats or cures a human disease (",link(LINKS.art7,"Article 7(3)"),"). Your search includes wording that can raise this, whatever the lists show."));
+ if(ill||/\bpms\b/i.test(q))f.push(el("p",{"class":"flag"},"Separate rule: food information may not say or suggest that a food prevents, treats or cures a human disease (",link(LINKS.art7,"Article 7(3)"),"). Your search includes wording that can raise this. The exception is an authorised disease risk reduction claim, used on its conditions."));
  if(/\bprobiotics?\b/i.test(q))f.push(el("p",{"class":"flag"},"Government guidance gives the word \u201cprobiotic\u201d itself as an example of a health claim (",link(LINKS.dhsc,"section 3.3"),"). Using it on a label needs the same care as a sentence about health."));
  if(/\b(boost\w*|optimi[sz]\w*|stimulat\w*|enhanc\w*|supercharg\w*|improv\w*|increas\w*)\b/i.test(q))f.push(el("p",{"class":"flag"},"Your wording may be stronger than the register's. ",link(LINKS.flex,"UK guidance")," says a reworded claim must not be stronger than the authorised one. It accepts \u201csupports\u201d and rejects \u201cstimulates\u201d and \u201coptimises\u201d in its example for the immune system."));
  return f;
 }
 function quote(s){return"\u201c"+s+"\u201d"}
 function names(us){return us.map(function(u){return quote(u.shown)}).join(" and ")}
+function few(rs){
+ var seen=[];rs.forEach(function(r){var n=r.r[0].length>60?r.r[0].slice(0,57)+"\u2026":r.r[0];if(seen.indexOf(n)<0)seen.push(n)});
+ return seen.length>7?seen.slice(0,6).join(", ")+" and "+(seen.length-6)+" others":seen.join(", ");
+}
 function render(res){
  out.textContent="";
  if(res.empty){say.textContent="";return}
@@ -506,22 +538,30 @@ function render(res){
   say.textContent="Add an ingredient or a specific effect.";notices(q).forEach(function(n){out.append(n)});return;
  }
  if(total){
-  if(res.dead.length)p("Neither list has an entry for ",names(res.dead),". The entries below match the rest of your search only.");
-  if(res.closest)p("No single entry matches all of your words. These are the closest: entries that match "+res.got+" of "+res.live.length+".");
+  if(res.dead.length)p(el("b",null,"Neither list has an entry for "+names(res.dead)+"."),res.unknown?" If that is your ingredient, stop here: the entries below match only the rest of your words and belong to other ingredients.":" The entries below match only the rest of your search.");
+  if(res.form&&res.form.length)p(quote(res.form.join(" "))," describes the form, so the search uses the mineral only.");
+  var ing=res.units.filter(function(u){return u.ing&&res.dead.indexOf(u)<0}),oth=res.other.filter(function(r){return r.k==="auth"});
+  if(res.part&&res.part.length)p("No single authorised entry covers your whole search. The register does have authorised entries for part of it: "+res.part.map(function(x){return x.u.shown+" ("+x.n+")"}).join(", ")+". Search one ingredient and one effect at a time.");
+  if(res.closest)p("No single entry on either list matches all of your words. These are the closest: entries that match "+res.got+" of "+res.live.length+".");
   if(res.id)p("Entries numbered "+q+".");
+  else if(a&&!ing.length)p("The register lists "+entries(a)+" as authorised for these words. Each one belongs only to the ingredient named on it: "+few(c.auth)+". Each has conditions.");
   else if(a)p("The register lists "+entries(a)+(res.closest?" close to your search":" matching your search")+" as authorised. Each has conditions, and your product and wording have to meet them.");
-  else if(x&&h)p("No authorised entry matches. The register refuses "+plural(x,"matching claim")+", and the on-hold list has "+entries(h)+". An on-hold entry does not override a refusal on the register.");
-  else if(x)p("No authorised entry matches. The register lists "+plural(x,"matching claim")+" as non-authorised.");
-  else p("Nothing on the register matches. The "+(h===1?"entry":"entries")+" below "+(h===1?"is":"are")+" on hold, which means undecided, not authorised.");
+  else{
+   var none=res.part&&res.part.length?"":ing.length?"No authorised entry for "+names(ing)+" matches. ":"No authorised entry matches. ";
+   if(x&&h)p(none+"The register refuses "+plural(x,"matching claim")+", and the on-hold list has "+entries(h)+". An on-hold entry does not override a refusal on the register.");
+   else if(x)p(none+"The register lists "+plural(x,"matching claim")+" as non-authorised.");
+   else p(none+"The "+(h===1?"entry":"entries")+" below "+(h===1?"is":"are")+" on hold, which means undecided, not authorised.");
+   if(oth.length)p(entries(oth.length)[0].toUpperCase()+entries(oth.length).slice(1)+" on the register "+(oth.length===1?"is":"are")+" authorised with these words for a different ingredient: "+few(oth)+". You can't use those for "+names(ing)+".");
+  }
   if(a&&x&&!res.id)p("The register also refuses "+plural(x,"claim")+" for this search. Read those too.");
-  if(res.part&&!res.closest)p("The register does have authorised entries for part of your search. Try one ingredient and one effect at a time.");
   if(a&&!x&&h&&!res.id)p("The on-hold entries further down are not authorised.");
  }else if(!nu){
   p(el("b",null,res.id?"No entry has that number.":"We found no entry for "+(res.dead.length?names(res.dead):quote(q))+" on the register or the on-hold list."));
   if(!res.id)p("That is not a clearance. ",link(LINKS.reg,"GOV.UK says")," only authorised claims in the register may be used in Great Britain. The lists often use Latin or chemical names, so try another name for the ingredient, or one word at a time.");
  }else p("No health claim entry matches. The register has "+plural(nu,"nutrition claim")+" that "+(nu===1?"matches":"match")+" your wording.");
+ res.units.forEach(function(u){var n=data.aliases.notes[u.label];if(n)sum.append(el("p",null,n[0],n[1]?[" ",chip(n[1],"Search "+n[1])]:null))});
  if(res.free&&res.free.length)sum.append(el("div",{"class":"chips"},el("span",null,"Search on its own:"),res.free.map(function(u){return chip(u.shown)})));
- else if((res.closest||res.part)&&res.live)sum.append(el("div",{"class":"chips"},el("span",null,"Search on its own:"),res.live.map(function(u){return chip(u.shown)})));
+ else if((res.closest||res.part&&res.part.length)&&res.live)sum.append(el("div",{"class":"chips"},el("span",null,"Search on its own:"),res.live.map(function(u){return chip(u.shown)})));
  var also=[];
  res.units.forEach(function(u){if(u.known)u.names.forEach(function(n){var k=n.replace(/\*$/,"");if(norm(k)!==u.typed&&also.length<6&&(u.inName||u.inText)&&!/\*$/.test(n)&&engine.rows.some(function(r){return r.n.indexOf(needleOf(n))>-1||(!u.ing&&r.t.indexOf(needleOf(n))>-1)}))also.push(k)})});
  if(also.length)sum.append(el("p",{"class":"also"},"Also searched: "+also.join(", ")+"."));
