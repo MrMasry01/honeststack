@@ -170,7 +170,7 @@
 ["inulin", "chicory", "chicory inulin", "fructooligosaccharides", "oligofructose", "fos", "cichorium"],
 ["glucomannan", "konjac", "konjac mannan", "shirataki"],
 ["guar gum", "partially hydrolysed guar gum", "phgg"],
-["beta glucan", "beta glucans", "betaglucan", "oat beta glucan"],
+["beta glucan", "beta glucans", "betaglucan"],
 ["plant sterols", "plant sterol", "plant stanols", "plant stanol", "phytosterols", "phytostanols", "sterols", "stanols"],
 ["red yeast rice", "monascus", "monacolin", "monacolin k"],
 ["activated charcoal", "charcoal"],
@@ -463,6 +463,7 @@
 ],
 "minerals": "calcium magnesium zinc iron copper selenium iodine manganese chromium molybdenum potassium phosphorus sodium",
 "salts": "oxide citrate bisglycinate glycinate diglycinate carbonate gluconate picolinate malate taurate threonate sulphate sulfate chloride lactate orotate aspartate fumarate pidolate phosphate hydroxide methionine monomethionine selenite selenate selenomethionine iodide iodate chelate chelated acetate succinate ascorbate glycerophosphate tricalcium dicalcium hcl hydrochloride monohydrate liposomal elemental buffered yeast",
-"notes": {"fish oil": ["The register's authorised claims for these oils are listed under the nutrients DHA and EPA, not under the oil itself."], "alpha linolenic acid": ["ALA can mean two ingredients. These results are for alpha-linolenic acid, an omega-3 fat.", "alpha lipoic acid"], "whey": ["The register also has entries for protein in general.", "protein"], "casein": ["The register also has entries for protein in general.", "protein"]},
+"notes": {
+  "beta glucan": ["The register lists beta-glucans, oat beta-glucan and barley beta-glucans separately. Search \u201cbeta glucan\u201d to see all of them."],"fish oil": ["The register's authorised claims for these oils are listed under the nutrients DHA and EPA, not under the oil itself."], "alpha linolenic acid": ["ALA can mean two ingredients. These results are for alpha-linolenic acid, an omega-3 fat.", "alpha lipoic acid"], "whey": ["The register also has entries for protein in general.", "protein"], "casein": ["The register also has entries for protein in general.", "protein"]},
 "stop": "a an and any are as at be been best better boost boosted booster boosting boosts body by can capsule capsules claim claims clinically complex contain containing contains contribute contributes contributing contribution daily day does each enhance enhanced enhances enhancing enriched extra extract extracts food foods for formula from full function functions functioning get give gives good great gummies gummy health healthy help helping helps high improve improved improves improving in including increase increased increases increasing is it its keep keeping keeps known level levels low lower made maintain maintaining maintains maintenance make makes may more my natural naturally new no normal of on optimal optimise optimises optimize optimizes or organic our overall packed plus powder powered premium product products promote promotes promoting protect protects protecting proven provides pure reduce reduced reduces reducing reduction restore restores rich role source stimulate stimulates strong stronger strengthen strengthens supplement supplements support supporting supports supportive system tablet tablets take that the their this to traditional traditionally up us use used uses vital well wellbeing wellness when which will with without works you your yours free added light lite less zero while during helped good uk gb great britain"
 }
