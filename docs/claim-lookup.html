@@ -193,6 +193,8 @@ function stem(t){
  if(t.length>3&&/[^siu]s$/.test(t))return t.slice(0,-1);
  return t;
 }
+/* the lists' own misspellings, read as the word they stand for; the entries are still shown as published */
+var TYPO=Object.create(null);
 function norm(s){
  s=s.replace(/[\u00ae\u2122\u00a9]/g," ").replace(/['\u2018\u2019\u00b4`\u2032]/g,"")
   .replace(/\u00df(?=\s?-|\s?\d|\s?gluc|\s?caro)/g,"beta").replace(/\u00df/g,"ss")
@@ -200,14 +202,15 @@ function norm(s){
   .replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").replace(/\u0142/g,"l").replace(/\u00f8/g,"o")
   .normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  s=s.replace(/\bvitamine?s?\b/g,"vitamin").replace(/\bvit (?=[a-k]\d{0,2}\b)/g,"vitamin ")
-  .replace(/\b([bdkq]|coq|mk) (\d{1,2})\b/g,"$1$2").replace(/\bomega 3 6 9\b/g,"omega 3 omega 6 omega 9").replace(/\bomega ?(\d)\b/g,"omega $1").replace(/\bvitamin([a-k]\d{0,2})\b/g,"vitamin $1");
+  .replace(/\b([bdkq]|coq|mk) (\d{1,2})\b/g,"$1$2").replace(/\bomega ?([3679])((?: (?:and|or))? [3679]\b)+/g,function(m){return m.match(/\d/g).map(function(n){return"omega "+n}).join(" ")}).replace(/\bomega ?(\d)\b/g,"omega $1")
+  .replace(/sulf/g,"sulph").replace(/\byogh?o?urts?\b/g,"yoghurt").replace(/\bfiber/g,"fibre").replace(/hydrolyz/g,"hydrolys").replace(/\bvitamin([a-k]\d{0,2})\b/g,"vitamin $1");
  /* two-word names that must not match on their second word alone */
  s=s.replace(/\bco enzyme/g,"coenzyme").replace(/\bglycine max\b/g,"glycinemax").replace(/\bhorse (?=chestnut)/g,"horse")
   .replace(/\bwi?tch (?=hazel)/g,"witch").replace(/\bjerusal[eu]m (?=artichoke)/g,"jerusalem").replace(/\bstar (?=anise\b)/g,"star").replace(/\bgoats rue\b/g,"goatsrue").replace(/\bsugar (?=beet)/g,"sugar")
   .replace(/\bsugarfree\b/g,"sugar free").replace(/\bfatfree\b/g,"fat free").replace(/\bsaltfree\b/g,"salt free");
  s=s.replace(/\bvitamin ([a-k]\d{0,2}(?: (?:and|or|und|et) [b-k]\d{0,2}\b| [b-k]\d{0,2}\b)+)/g,function(m,l){
   return m+" "+l.split(" ").filter(function(x){return/^[a-k]\d{0,2}$/.test(x)}).map(function(x){return"vitamin "+x}).join(" ")});
- return s.split(" ").map(stem).join(" ");
+ return s.split(" ").map(function(w){w=stem(w);return TYPO[w]||w}).join(" ");
 }
 function needle(p){
  var pre=/\*$/.test(p),n=norm(p.replace(/\*$/,""));
@@ -233,17 +236,18 @@ function osa(a,b,max){
 /* An ingredient this page can look up: the name typed, every name searched, and three separate answers.
    Refused and on-hold entries are gathered widely. An authorised entry needs an exact name from a hand-made list. */
 function Engine(d){
- var A=d.aliases,rows=[];
+ var A=d.aliases,rows=[],t;
+ for(t in A.typos)TYPO[stem(t)]=stem(A.typos[t]);
  function add(kind,name,text,extra){rows.push({k:kind,n:" "+norm(name)+" ",t:" "+norm(text)+" ",r:extra,i:rows.length})}
  d.health.forEach(function(h){add(h[4]?"auth":"non",h[0],h[1]+" . "+h[3],h)});
  d.onhold.forEach(function(h){add("hold",h[0],h[1]+" . "+h[2],h)});
  function set(s){var o=Object.create(null);s.split(" ").forEach(function(w){o[stem(w)]=1});return o}
- var FORM=set(A.form),PART=set(A.part),SKIP=set(A.skip),SALT=set(A.salts),MINERAL=set(A.minerals);
- var phrases=Object.create(null),longest=1,exact=Object.create(null);
+ var FORM=set(A.form),PART=set(A.part),SKIP=set(A.skip),SALT=set(A.salts),MINERAL=set(A.minerals),EFFECT=set(A.effects);
+ var phrases=Object.create(null),joined=Object.create(null),longest=1,exact=Object.create(null);
  function reg(p,g){
   var n=norm(p.replace(/\*$/,""));
   if(!n||phrases[n])return;
-  phrases[n]=g;longest=Math.max(longest,n.split(" ").length);
+  phrases[n]=g;if(n.length>5)joined[n.replace(/ /g,"")]=n;longest=Math.max(longest,n.split(" ").length);
  }
  A.ingredients.forEach(function(g){var u={label:g[0].replace(/\*$/,""),names:g,alts:g.map(needle)};g.forEach(function(p){reg(p,u)})});
  A.categories.forEach(function(g){var u={label:g[0][0],names:g[1],alts:g[1].concat(g[0]).map(needle),group:true};g[0].forEach(function(p){reg(p,u)})});
@@ -252,13 +256,14 @@ function Engine(d){
   if(!phrases[n])reg(p,{label:p,names:[p],alts:[needle(p)]});
  });
  function has(s,alts){for(var i=0;i<alts.length;i++)if(s.indexOf(alts[i])>-1)return true;return false}
- function noise(w){return SKIP[w]||FORM[w]||w.length<2||/^\d+(mg|g|mcg|ug|kg|iu|ml|kcal|cfu|bn)?$/.test(w)}
+ var DOSE=/^\d+(mg|g|mcg|ug|kg|iu|ml|kcal|cfu|bn|x)$/;
+ function noise(w){return SKIP[w]||FORM[w]||w.length<2||/^\d+$/.test(w)||DOSE.test(w)}
  /* the longest known names inside a list of words, and the words left over */
  function find(tk){
   var got=[],rest=[],i=0;
   while(i<tk.length){
    var len=Math.min(longest,tk.length-i),p="";
-   for(;len>0;len--){p=tk.slice(i,i+len).join(" ");if(phrases[p])break}
+   for(;len>0;len--){p=tk.slice(i,i+len).join(" ");if(phrases[p])break;if(joined[p.replace(/ /g,"")]){p=joined[p.replace(/ /g,"")];break}}
    if(len>0){got.push(p);i+=len}
    else{rest.push(tk[i]);i++}
   }
@@ -296,6 +301,8 @@ function Engine(d){
   res.group=g;res.core=core;res.form=form;res.within=within;
   return res;
  }
+ /* one name in the lists that we have no other names for: offer the names that look like it */
+ function adhoc(core,form){var h=gather(core,false,form);h.near=similar(core);return h}
  function similar(w){
   var max=w.length>7?2:1,out=[],p;
   if(w.length<4)return out;
@@ -316,24 +323,35 @@ function Engine(d){
   var raw=q.trim(),all=norm(raw);
   if(all.length<2)return{kind:"empty",q:q};
   if(phrases[all])return{kind:"one",q:q,hit:gather(all,true,[])};
+  /* take out the dose, "500 mg" or "2.5 g"; other numbers stay, as in "omega 3" */
+  all=norm(raw.replace(/\d+([.,]\d+)*\s*(mg|g|mcg|\u00b5g|\u03bcg|ug|kg|iu|ml|kcal|cfu|bn|billion|micrograms?|milligrams?|grams?)\b/gi," "))||all;
   var tk=all.split(" "),form=[],k;
+  if(tk.every(function(w){return EFFECT[w]||SKIP[w]}))return{kind:"none",effect:true,q:q,near:[],starts:[],left:[]};
   /* "indole-3-carbinol": here the number is part of the name */
-  if(/[a-z] \d+ [a-z]/.test(all)&&named(all))return{kind:"one",q:q,hit:gather(all,false,[])};
-  /* "magnesium glycinate": a form word counts as one only straight after its mineral, and it is still searched */
+  if(/[a-z] \d+ [a-z]/.test(all)&&!find(tk).got.length&&named(all))return{kind:"one",q:q,hit:adhoc(all,[])};
+  /* take out words such as "capsules" */
   var body=tk.filter(function(w,i){
+   if(DOSE.test(w)||FORM[w])return false;
+   /* "magnesium glycinate": a form word counts as one only straight after its mineral, and it is still searched */
    if(!SALT[w])return true;
    for(k=i-1;k>=0&&SALT[tk[k]];k--);
    if(k<0||!MINERAL[tk[k]]||phrases[tk[k]+" "+w])return true;
    if(w!=="l")form.push(w);
    return false;
-  }).filter(function(w){return!FORM[w]&&!/^\d+(mg|g|mcg|ug|kg|iu|ml|cfu|bn)?$/.test(w)});
-  var core=body.join(" "),less=body.filter(function(w){return!PART[w]}).join(" ");
+  });
+  var core=body.join(" "),words=body.filter(function(w){return!/^\d+$/.test(w)}).join(" ");
   if(core&&phrases[core])return{kind:"one",q:q,hit:gather(core,true,form)};
-  if(less&&phrases[less])return{kind:"one",q:q,hit:gather(less,false,form)};
+  if(joined[core.replace(/ /g,"")])return{kind:"one",q:q,hit:gather(joined[core.replace(/ /g,"")],true,form)};
+  /* one known name with only a number or a word such as "extract" beside it */
+  var b=find(body),one=clean(b.got);
+  if(one.length===1&&b.rest.every(function(w){return PART[w]||/^\d+$/.test(w)}))return{kind:"one",q:q,hit:gather(one[0],!b.rest.some(function(w){return PART[w]}),form)};
   /* a name the lists use that we have no other names for */
-  if(core.length>2&&body.length<6&&!body.every(noise)&&named(core))return{kind:"one",q:q,hit:gather(core,false,form)};
+  if(core.length>2&&body.length<6&&!body.every(noise)){
+   if(named(core))return{kind:"one",q:q,hit:adhoc(core,form)};
+   if(!one.length&&words.length>2&&named(words))return{kind:"one",q:q,hit:adhoc(words,form)};
+  }
   /* more than one name, or a sentence: say which names we know and answer nothing */
-  var f=find(tk),got=clean(f.got.filter(function(p){return!noise(p)&&!PART[p]&&!(SALT[p]&&tk.length>1&&MINERAL[tk[tk.indexOf(p)-1]])}).map(function(p){
+  var f=find(tk),got=clean(f.got.filter(function(p){return!noise(p)&&!(SALT[p]&&tk.length>1&&MINERAL[tk[tk.indexOf(p)-1]])}).map(function(p){
    var n=tk[tk.lastIndexOf(p)+1];
    return MINERAL[p]&&SALT[n]&&n!=="l"?p+" "+n:p;
   }));
@@ -341,9 +359,9 @@ function Engine(d){
   var parts=[],left=[],r=f.rest,i=0;
   while(i<r.length){
    var len=Math.min(4,r.length-i),p="";
-   for(;len>0;len--){p=r.slice(i,i+len).join(" ");if((" "+all+" ").indexOf(" "+p+" ")>-1&&p.length>2&&!noise(r[i])&&!noise(r[i+len-1])&&!(len===1&&PART[p])&&named(p))break}
+   for(;len>0;len--){p=r.slice(i,i+len).join(" ");if((" "+all+" ").indexOf(" "+p+" ")>-1&&p.length>2&&!noise(r[i])&&!noise(r[i+len-1])&&!(len===1&&(EFFECT[p]||PART[p]&&p!=="tea"))&&named(p))break}
    if(len>0){parts.push(p);i+=len}
-   else{if(!noise(r[i])&&!PART[r[i]])left.push(r[i]);i++}
+   else{if(!noise(r[i]))left.push(r[i]);i++}
   }
   parts=clean(parts);
   /* show the words left over as they were typed */
@@ -431,7 +449,7 @@ function judgeHold(){return["Nobody has authorised these. ",link(LINKS.hold,"GOV
  "whether your wording means the same as the wording submitted",
  ["whether you hold good evidence for it. The advertising regulator has ruled against on-hold claims without it (",link(LINKS.cap,"CAP advice"),")"]])]}
 /* shown with every answer, whatever was typed */
-function always(){return el("p",{"class":"flag"},el("b",null,"This page can't clear a claim. "),"Whatever the lists say, food information may not say or suggest that a food prevents, treats or cures a human disease (",link(LINKS.art7,"Article 7(3)"),"). The only exception is an authorised disease risk reduction claim, used on its conditions.")}
+function always(){return el("p",{"class":"flag"},el("b",null,"This page can't clear a claim. "),"Whatever the lists say, food information may not say or suggest that a food prevents, treats or cures a human disease (",link(LINKS.art7,"Article 7(3)"),"). For a food supplement, the only exception is an authorised disease risk reduction claim, used on its conditions.")}
 function quote(s){return"\u201c"+s+"\u201d"}
 function nice(s){return s.replace(/\bvitamin ([a-k])(?![a-z])/g,function(m,c){return"vitamin "+c.toUpperCase()}).replace(/^([bdk]\d+|dha|epa|hpmc|mk\d|coq10|q10|msm|nac|gaba|nmn|cbd|cla|hmb|gla|paba)$/,function(m){return m.toUpperCase()})}
 function short(s){return s.length>70?s.slice(0,66).replace(/\s+\S*$/,"")+"\u2026":s}
@@ -445,11 +463,11 @@ function render(res){
  function put(x){if(x)sum.append(x)}
  function next(){put(el("p",{"class":"next"},"Need your own label or listing checked? ",el("a",{href:"check.html"},"See if your product fits, \u00a399")))}
  if(res.kind==="none"){
-  put(el("h2",null,"No entry found under the name "+shownQ));
+  put(el("h2",null,res.effect?shownQ+" is not an ingredient we can look up":"No entry found under the name "+shownQ));
   put(chips("Names with similar spelling:",res.near));put(chips("Names that start this way:",res.starts));
   put(el("p",null,"This page looks up ingredients. It does not look up effects, conditions or whole sentences."));
-  put(notCleared());put(always());next();
-  say.textContent="No entry found under this name. That is not a clearance."+(res.near.length||res.starts.length?" Similar names are listed.":"");return;
+  if(!res.effect)put(notCleared());put(always());next();
+  say.textContent=(res.effect?"This page looks up ingredients, not effects.":"No entry found under this name. That is not a clearance.")+(res.near.length||res.starts.length?" Similar names are listed.":"");return;
  }
  if(res.kind==="choose"){
   put(el("h2",null,"Look up one ingredient at a time"));
@@ -472,11 +490,13 @@ function render(res){
   var inner=[el("b",null,num(n))," ",el("span",null,label)];
   return el("li",null,n?el("button",{type:"button",on:function(){go(id)}},inner):el("div",null,inner));
  }
- put(el("ul",{"class":"tiles"},tile(x,"refused (non-authorised)","g-non"),tile(o,"on hold, not authorised","g-hold"),tile(a,"authorised, with conditions","g-auth")));
+ put(el("ul",{"class":"tiles"},tile(x,"refused","g-non"),tile(o,"on hold","g-hold"),tile(a,"authorised","g-auth")));
  }
  if(h.text.length)put(el("p",null,"Also read the "+plural(h.text.length,"refused or on-hold entry","refused or on-hold entries")+" filed under another name whose wording mentions it. ",el("button",{"class":"plain",type:"button",on:function(){go("g-text")}},"Show them")));
  var known=h.group.names.concat(h.within.reduce(function(l,g){return l.concat(g.names)},[])).filter(function(n,i,l){return!/\*$/.test(n)&&norm(n)!==h.core&&l.indexOf(n)===i}).map(nice);
  if(known.length)put(el("p",{"class":"also"},"Names also searched: "+known.slice(0,12).join(", ")+(known.length>12?" and "+(known.length-12)+" more":"")+"."));
+ if(h.near&&h.near.length)put(chips("We know no other names for this word. Names with similar spelling:",h.near));
+ if(!none)put(el("p",{"class":"also"},"The counts cover only the names given here. The lists also use Latin and foreign names, so search any other name you know for this ingredient."));
  if(h.under.length)put(el("p",null,"The register also has authorised claims under "+(h.under.length===1?"a different name":"different names")+": "+h.under.slice(0,8).map(short).join("; ")+(h.under.length>8?" and "+(h.under.length-8)+" more":"")+". They belong only to the substance named, so we don't count them here."));
  var note=data.aliases.notes[h.group.label];
  if(note)put(el("p",null,note[0],note[1]?[" ",chip(note[1],"Look up "+note[1])]:null));
