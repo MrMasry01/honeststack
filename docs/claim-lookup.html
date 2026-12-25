@@ -202,7 +202,7 @@ function norm(s){
   .replace(/\u0153/g,"oe").replace(/\u00e6/g,"ae").replace(/\u0142/g,"l").replace(/\u00f8/g,"o")
   .normalize("NFKD").replace(/[\u0300-\u036f]/g,"").toLowerCase().replace(/[^a-z0-9]+/g," ").trim();
  s=s.replace(/\bvitamine?s?\b/g,"vitamin").replace(/\bvit (?=[a-k]\d{0,2}\b)/g,"vitamin ")
-  .replace(/\b([bdkq]|coq|mk) (\d{1,2})\b/g,"$1$2").replace(/\bomega ?([3679])((?: (?:and|or))? [3679]\b)+/g,function(m){return m.match(/\d/g).map(function(n){return"omega "+n}).join(" ")}).replace(/\bomega ?(\d)\b/g,"omega $1")
+  .replace(/\b([bdkq]|coq|mk) (\d{1,2})\b/g,"$1$2").replace(/\bomega ?(\d)(\d)(\d?)\b/g,"omega $1 $2 $3").replace(/\bbb (\d+)\b/g,"bb$1").replace(/\bomega ?([35679])((?: (?:and|or))? [35679]\b)+/g,function(m){return m.match(/\d/g).map(function(n){return"omega "+n}).join(" ")}).replace(/\bomega ?(\d)\b/g,"omega $1")
   .replace(/sulf/g,"sulph").replace(/\byogh?o?urts?\b/g,"yoghurt").replace(/\bfiber/g,"fibre").replace(/hydrolyz/g,"hydrolys").replace(/\bvitamin([a-k]\d{0,2})\b/g,"vitamin $1");
  /* two-word names that must not match on their second word alone */
  s=s.replace(/\bco enzyme/g,"coenzyme").replace(/\bglycine max\b/g,"glycinemax").replace(/\bhorse (?=chestnut)/g,"horse")
@@ -324,14 +324,18 @@ function Engine(d){
   if(all.length<2)return{kind:"empty",q:q};
   if(phrases[all])return{kind:"one",q:q,hit:gather(all,true,[])};
   /* take out the dose, "500 mg" or "2.5 g"; other numbers stay, as in "omega 3" */
-  all=norm(raw.replace(/\d+([.,]\d+)*\s*(mg|g|mcg|\u00b5g|\u03bcg|ug|kg|iu|ml|kcal|cfu|bn|billion|micrograms?|milligrams?|grams?)\b/gi," "))||all;
+  all=norm(raw.replace(/([a-z]*)([\s-]*)\d+(?:[.,]\d+)*\s*(?:mg|g|mcg|\u00b5g|\u03bcg|ug|kg|iu|ml|kcal|cfu|bn|billion|micrograms?|milligrams?|grams?)\b/gi,function(m,w,gap){
+   /* "b12 mcg", "omega 3 mg": this number belongs to the name */
+   var own=w+" "+/\d+(?:[.,]\d+)*/.exec(m)[0];
+   return w&&(phrases[norm(own)]||!gap&&w.length<4)?(gap?own:own.replace(" ",""))+" ":w+" ";
+  }))||all;
   var tk=all.split(" "),form=[],k;
   if(tk.every(function(w){return EFFECT[w]||SKIP[w]}))return{kind:"none",effect:true,q:q,near:[],starts:[],left:[]};
   /* "indole-3-carbinol": here the number is part of the name */
   if(/[a-z] \d+ [a-z]/.test(all)&&!find(tk).got.length&&named(all))return{kind:"one",q:q,hit:adhoc(all,[])};
   /* take out words such as "capsules" */
   var body=tk.filter(function(w,i){
-   if(DOSE.test(w)||FORM[w])return false;
+   if(DOSE.test(w)||FORM[w]&&!phrases[tk[i-1]+" "+w])return false;
    /* "magnesium glycinate": a form word counts as one only straight after its mineral, and it is still searched */
    if(!SALT[w])return true;
    for(k=i-1;k>=0&&SALT[tk[k]];k--);
@@ -344,11 +348,11 @@ function Engine(d){
   if(joined[core.replace(/ /g,"")])return{kind:"one",q:q,hit:gather(joined[core.replace(/ /g,"")],true,form)};
   /* one known name with only a number or a word such as "extract" beside it */
   var b=find(body),one=clean(b.got);
-  if(one.length===1&&b.rest.every(function(w){return PART[w]||/^\d+$/.test(w)}))return{kind:"one",q:q,hit:gather(one[0],!b.rest.some(function(w){return PART[w]}),form)};
+  if(one.length===1&&b.rest.every(function(w){return PART[w]||/^\d+$/.test(w)}))return{kind:"one",q:q,hit:gather(one[0],!b.rest.some(function(w){return PART[w]}),form),cut:b.rest.filter(function(w){return/^\d+$/.test(w)})};
   /* a name the lists use that we have no other names for */
   if(core.length>2&&body.length<6&&!body.every(noise)){
    if(named(core))return{kind:"one",q:q,hit:adhoc(core,form)};
-   if(!one.length&&words.length>2&&named(words))return{kind:"one",q:q,hit:adhoc(words,form)};
+   if(!one.length&&words.length>2&&named(words))return{kind:"one",q:q,hit:adhoc(words,form),cut:body.filter(function(w){return/^\d+$/.test(w)})};
   }
   /* more than one name, or a sentence: say which names we know and answer nothing */
   var f=find(tk),got=clean(f.got.filter(function(p){return!noise(p)&&!(SALT[p]&&tk.length>1&&MINERAL[tk[tk.indexOf(p)-1]])}).map(function(p){
@@ -361,7 +365,7 @@ function Engine(d){
    var len=Math.min(4,r.length-i),p="";
    for(;len>0;len--){p=r.slice(i,i+len).join(" ");if((" "+all+" ").indexOf(" "+p+" ")>-1&&p.length>2&&!noise(r[i])&&!noise(r[i+len-1])&&!(len===1&&(EFFECT[p]||PART[p]&&p!=="tea"))&&named(p))break}
    if(len>0){parts.push(p);i+=len}
-   else{if(!noise(r[i]))left.push(r[i]);i++}
+   else{if(!noise(r[i])||/^[b-k]$/.test(r[i]))left.push(r[i]);i++}
   }
   parts=clean(parts);
   /* show the words left over as they were typed */
@@ -481,6 +485,7 @@ function render(res){
  var none=!(x||o||a||h.text.length||h.under.length);
  put(el("h2",null,(none?"No entry found under the name ":"Entries we found for ")+quote(name)));
  if(h.form.length)put(el("p",null,quote(h.form.join(" "))+" names the form. These are the entries for the mineral in any form, and the refused and on-hold entries that name "+quote(h.form.join(" "))+"."));
+ if(res.cut&&res.cut.length)put(el("p",null,el("b",null,"Not looked up: "),res.cut.join(", ")+". These are the entries without that number."));
  if(none)put(notCleared());
  else{
  put(el("p",null,x||o?"The register refuses "+plural(x,"claim")+" and "+plural(o,"claim is","claims are")+" on hold. "+(x?"Read the refused ones first.":""):"We found no refused or on-hold claim under this name. That is not a clearance."));
